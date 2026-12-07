@@ -1,0 +1,25 @@
+@startuml "Notification"
+skinparam classAttributeIconSize 0
+hide circle
+
+class Notification {
+  - Guid Id
+  - Guid UserId
+  - NotificationType Type
+  - string Payload
+  - DateTime CreatedAt
+  - DateTime? ReadAt
+
+  + Notification(userId, type, payload)
+  + MarkAsRead()
+}
+
+enum NotificationType {
+    CardAssigned
+    NewComment
+    UpcomingDeadline
+}
+
+Notification --> NotificationType
+
+@enduml

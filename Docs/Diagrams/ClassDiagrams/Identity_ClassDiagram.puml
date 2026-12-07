@@ -1,0 +1,43 @@
+@startuml "Identity - User"
+skinparam classAttributeIconSize 0
+hide circle
+
+class User {
+  - Guid Id
+  - string Name
+  - string Email
+  - string PasswordHash
+  - SystemRole SystemRole
+  - UserStatus Status
+  - DateTime? UpdatedAt
+  - string? AvatarUrl
+  - DateTime CreatedAt
+  - DateTime? DeletedAt
+
+  + User(name, email, passwordHash, systemRole, avatarUrl)
+  + UpdateName(string name)
+  + ChangeEmail(string email)
+  + ChangePassword(string passwordHash)
+  + UpdateAvatarUrl(string avatarUrl)
+  + ChangeSystemRole(SystemRole role)
+  + DeactivateAccount()
+  + ActivateAccount()
+  + DeleteAccount()
+}
+
+enum SystemRole {
+  User
+  Admin
+}
+
+enum UserStatus {
+  Active
+  Inactive
+  Blocked
+  Deleted
+}
+
+User --> SystemRole
+User --> UserStatus
+
+@enduml

@@ -1,0 +1,27 @@
+
+@startuml "Identity"
+left to right direction
+
+actor "User" as user
+
+rectangle "Identity" {
+    usecase "Register" as UC1
+    usecase "Login" as UC2
+    usecase "Logout" as UC3
+
+    usecase "View Profile" as UC4
+    usecase "Update Profile" as UC5
+
+    usecase "Change Password" as UC6
+    usecase "Recover Password" as UC7
+}
+
+user -- UC1
+user -- UC2
+user -- UC3
+user -- UC4
+user -- UC5
+user -- UC6
+user -- UC7
+
+@enduml

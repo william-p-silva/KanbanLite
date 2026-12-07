@@ -1,0 +1,96 @@
+
+@startuml "Cards - Use Cases"
+left to right direction
+
+skinparam packageStyle rectangle
+skinparam usecase {
+    BackgroundColor White
+    BorderColor #52606D
+}
+
+actor "Usuário" as User
+
+rectangle "Cards" {
+
+    package "Card Management" {
+        usecase "Create Card" as UC36
+        usecase "Update Card" as UC37
+        usecase "Delete Card" as UC38
+        usecase "Add or Update Card Description" as UC39
+        usecase "Manage Card Due Date" as UC40
+        usecase "Assign Members to Card" as UC41
+        usecase "Identify Card Creator" as UC42
+        usecase "Complete or Reopen Card" as UC43
+        usecase "Move Card Between Lists" as UC44
+        usecase "Reorder Cards" as UC45
+        usecase "Customize Card Cover" as UC46
+        usecase "Add Tags to Card" as UC47
+        usecase "Remove Tags from Card" as UC48
+        usecase "View Card Details" as UC49
+        usecase "Archive Card" as UC50
+        usecase "View Archived Cards" as UC51
+        usecase "Restore Archived Card" as UC52
+    }
+
+    package "Collaboration" {
+        usecase "Add Comment" as UC56
+        usecase "Update Comment" as UC57
+        usecase "Delete Comment" as UC58
+        usecase "View Comments" as UC59
+    }
+
+    package "Search and Tracking" {
+        usecase "Search Cards" as UC60
+        usecase "Filter Cards" as UC61
+        usecase "View Overdue Cards" as UC62
+    }
+}
+
+' Card Management
+User -- UC36
+User -- UC37
+User -- UC38
+User -- UC39
+User -- UC40
+User -- UC41
+User -- UC43
+User -- UC44
+User -- UC45
+User -- UC46
+User -- UC47
+User -- UC48
+User -- UC49
+User -- UC50
+User -- UC51
+User -- UC52
+
+' Collaboration
+User -- UC56
+User -- UC57
+User -- UC58
+User -- UC59
+
+' Search and Tracking
+User -- UC60
+User -- UC61
+User -- UC62
+
+note bottom of UC42
+The card creator is registered
+automatically during card creation.
+end note
+
+note bottom of UC44
+The destination list must belong
+to the same board as the card.
+List validation is performed through
+communication with the Boards module.
+end note
+
+note bottom of UC47
+Tags are managed by the Boards module.
+Cards uses their identifiers to
+associate them with cards.
+end note
+
+@enduml

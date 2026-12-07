@@ -1,0 +1,119 @@
+
+@startuml "Boards - Use Cases"
+left to right direction
+
+skinparam packageStyle rectangle
+skinparam usecase {
+    BackgroundColor White
+    BorderColor #52606D
+}
+
+actor "Usuário" as User
+actor "Usuário convidado" as Guest
+
+rectangle "Boards" {
+
+    package "Board Management" {
+        usecase "Create Board" as UC15
+        usecase "Update Board Information" as UC16
+        usecase "Customize Board" as UC17
+        usecase "Define Board Visibility" as UC18
+        usecase "Delete Board" as UC19
+        usecase "Favorite Board" as UC20
+        usecase "Create Board from Template" as UC24
+        usecase "View Board Statistics" as UC25
+    }
+
+    package "Member Management" {
+        usecase "Add Board Member" as UC21A
+        usecase "Remove Board Member" as UC21B
+        usecase "Manage Board Permissions" as UC22
+        usecase "View Board Members" as UC23
+    }
+
+    package "List Management" {
+        usecase "Create List" as UC26
+        usecase "Update List Name" as UC27
+        usecase "Add or Update List Description" as UC28
+        usecase "Customize List" as UC29
+        usecase "Pin or Unpin List" as UC30
+        usecase "Reorder Lists" as UC31
+        usecase "Archive List" as UC32
+        usecase "View Archived Lists" as UC33
+        usecase "Restore Archived List" as UC34
+        usecase "Delete List" as UC35
+    }
+
+    package "Tag Management" {
+        usecase "Create Tag" as UC53
+        usecase "Update Tag" as UC54
+        usecase "Delete Tag" as UC55
+    }
+
+    package "Board Invitations" {
+        usecase "Invite Member to Board" as UC63
+        usecase "View Board Invitations" as UC64
+        usecase "Cancel Board Invitation" as UC65
+        usecase "Accept Board Invitation" as UC66
+        usecase "Decline Board Invitation" as UC67
+    }
+}
+
+' Board Management
+User -- UC15
+User -- UC16
+User -- UC17
+User -- UC18
+User -- UC19
+User -- UC20
+User -- UC24
+User -- UC25
+
+' Member Management
+User -- UC21A
+User -- UC21B
+User -- UC22
+User -- UC23
+
+' List Management
+User -- UC26
+User -- UC27
+User -- UC28
+User -- UC29
+User -- UC30
+User -- UC31
+User -- UC32
+User -- UC33
+User -- UC34
+User -- UC35
+
+' Tag Management
+User -- UC53
+User -- UC54
+User -- UC55
+
+' Board Invitations
+User -- UC63
+User -- UC64
+User -- UC65
+Guest -- UC66
+Guest -- UC67
+
+note bottom of UC21A
+The member is added after
+the invitation is accepted.
+end note
+
+note bottom of UC25
+Statistics are presented at board level.
+Card information is obtained through
+communication with the Cards module.
+end note
+
+note bottom of UC63
+Board invitation use cases are inferred
+from the BoardInvitation entity and RS013.
+They are not yet detailed in a specific RF.
+end note
+
+@enduml

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Modules/" />
+  <Folder Name="/Modules/Identity/">
+    <Project Path="Modules/Identity/KanbanLite.Identity.Application/KanbanLite.Identity.Application.csproj" />
+    <Project Path="Modules/Identity/KanbanLite.Identity.Domain/KanbanLite.Identity.Domain.csproj" />
+    <Project Path="Modules/Identity/KanbanLite.Identity.Infrastructure/KanbanLite.Identity.Infrastructure.csproj" />
+    <Project Path="Modules/Identity/KanbanLite.Identity.Presentation/KanbanLite.Identity.Presentation.csproj" />
+    <Project Path="Modules/Identity/KanbanLite.Identity.PublicApi/KanbanLite.Identity.PublicApi.csproj" />
+  </Folder>
+  <Project Path="KanbanLite.Host/KanbanLite.Host.csproj" />
+  <Project Path="KanbanLite.SharedKernel/KanbanLite.SharedKernel.csproj" Id="07e810e7-29ad-4eda-9743-a72c856e8931" />
+</Solution>

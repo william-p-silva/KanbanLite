@@ -1,0 +1,100 @@
+@startuml "Organization"
+skinparam classAttributeIconSize 0
+hide circle
+
+class Organization {
+  - Guid Id
+  - string Title
+  - string Description
+  - OrganizationStatus Status
+  - DateTime CreatedAt
+  - DateTime? UpdatedAt
+  - DateTime? DeletedAt
+
+  + Organization(title, description)
+  + UpdateTitle(string title)
+  + UpdateDescription(string description)
+  + DeactivateOrganization()
+  + ActivateOrganization()
+  + DeleteOrganization()
+  - AddMember(Guid userId, OrganizationRole role)
+  + RemoveMember(Guid userId)
+  + InviteMember(string email, OrganizationRole role, Guid invitedBy, string tokenHash)
+  + AcceptInvitation(string tokenHash)
+  + DeclineInvitation(string tokenHash)
+}
+
+class OrganizationMember {
+  - Guid Id
+  - Guid OrganizationId
+  - Guid UserId
+  - OrganizationRole Role
+  - OrganizationMemberStatus Status
+  - bool IsFavorite
+  - DateTime CreatedAt
+  - DateTime? DeletedAt
+
+  + OrganizationMember(organizationId, userId, role)
+  + AddToFavorites()
+  + RemoveFromFavorites()
+  + ExitOrganization()
+}
+
+class OrganizationInvitation {
+  - Guid Id
+  - Guid OrganizationId
+  - Guid InvitedByUserId
+  - string Email
+  - OrganizationRole Role
+  - string TokenHash
+  - InvitationStatus Status
+  - DateTime ExpiresAt
+  - DateTime CreatedAt
+  - DateTime? RespondedAt
+
+  + OrganizationInvitation(organizationId, invitedBy, email, role, tokenHash)
+  + AcceptInvitation()
+  + DeclineInvitation()
+  + ExpireInvitation()
+  + CancelInvitation()
+}
+
+enum OrganizationRole {
+  Owner
+  Admin
+  Member
+}
+
+enum OrganizationStatus {
+  Active
+  Inactive
+  Deleted
+}
+
+enum OrganizationMemberStatus {
+  Active
+  Inactive
+  Removed
+  Left
+}
+
+enum InvitationStatus {
+  Pending
+  Accepted
+  Declined
+  Expired
+  Canceled
+}
+
+Organization "1" --> "1..*" OrganizationMember : possui
+Organization "1" --> "0..*" OrganizationInvitation : possui
+
+OrganizationMember --> OrganizationRole
+OrganizationMember --> OrganizationMemberStatus
+
+OrganizationInvitation --> OrganizationRole
+OrganizationInvitation --> InvitationStatus
+
+Organization --> OrganizationStatus
+
+@enduml

@@ -1,0 +1,25 @@
+
+@startuml "Notifications"
+
+left to right direction
+
+actor "User" as user
+
+rectangle "Notifications" {
+
+    package "Notification Management" {
+        usecase "View Notifications" as UC1
+        usecase "Mark Notification as Read" as UC2
+    }
+
+    package "Notification Generation" {
+        usecase "Notify Card Assignment" as UC3
+        usecase "Notify New Comment" as UC4
+        usecase "Notify Upcoming Deadline" as UC5
+    }
+}
+
+user -- UC1
+user -- UC2
+
+@enduml

@@ -1,0 +1,55 @@
+
+@startuml "Organization"
+
+left to right direction
+
+actor "User" as user
+
+rectangle "Organization" {
+
+    package "Organization Management" {
+        usecase "Create Organization" as UC1
+        usecase "Update Organization" as UC2
+        usecase "Delete Organization" as UC3
+        usecase "View Organization Details" as UC4
+        usecase "List Organizations" as UC5
+        usecase "List Organization Boards" as UC6
+        usecase "Toggle Organization Favorite" as UC7
+        usecase "View Favorite Organizations" as UC8
+    }
+
+    package "Member Management" {
+        usecase "View Organization Members" as UC9
+        usecase "Remove Organization Member" as UC10
+        usecase "Manage Member Roles" as UC11
+    }
+
+    package "Invitation Management" {
+        usecase "Invite Members" as UC12
+        usecase "View Invitations" as UC13
+        usecase "Cancel Invitation" as UC14
+        usecase "Accept Invitation" as UC15
+        usecase "Reject Invitation" as UC16
+    }
+}
+
+user -- UC1
+user -- UC2
+user -- UC3
+user -- UC4
+user -- UC5
+user -- UC6
+user -- UC7
+user -- UC8
+
+user -- UC9
+user -- UC10
+user -- UC11
+
+user -- UC12
+user -- UC13
+user -- UC14
+user -- UC15
+user -- UC16
+
+@enduml

@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\KanbanLite.Identity.Application\KanbanLite.Identity.Application.csproj" />
+		<ProjectReference Include="..\KanbanLite.Identity.Domain\KanbanLite.Identity.Domain.csproj" />
+		<ProjectReference Include="..\KanbanLite.Identity.PublicApi\KanbanLite.Identity.PublicApi.csproj" />
+	</ItemGroup>
+
+</Project>

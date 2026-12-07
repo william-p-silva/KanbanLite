@@ -1,0 +1,126 @@
+
+@startuml "Cards"
+skinparam classAttributeIconSize 0
+hide circle
+
+' =========================
+' ENTITIES
+' =========================
+
+class Card {
+    - Guid Id
+    - Guid BoardListId
+    - string Title
+    - string Description
+    - decimal Position
+    - string Style
+    - bool IsCompleted
+    - DateTime? ArchivedAt
+    - DateTime CreatedAt
+    - DateTime? CompletedAt
+    - DateTime? DueDate
+    - DateTime? UpdatedAt
+    - DateTime? DeletedAt
+
+    + Card(boardListId, title, position)
+    + UpdateTitle(string title)
+    + UpdateDescription(string description)
+    + ChangePosition(decimal position)
+    + ChangeDueDate(DateTime? dueDate)
+    + Complete()
+    + Reopen()
+    + Archive()
+    + Unarchive()
+    + Delete()
+}
+
+class CardMember {
+    - Guid Id
+    - Guid BoardMemberId
+    - Guid CardId
+    - DateTime CreatedAt
+    - DateTime? DeletedAt
+
+    + CardMember(boardMemberId, cardId)
+    + Remove()
+}
+
+class CardTag {
+    - Guid Id
+    - Guid TagId
+    - Guid CardId
+    - DateTime CreatedAt
+    - DateTime? DeletedAt
+
+    + CardTag(tagId, cardId)
+    + Remove()
+}
+
+class Comment {
+    - Guid Id
+    - Guid AuthorBoardMemberId
+    - Guid CardId
+    - string Content
+    - DateTime CreatedAt
+    - DateTime? UpdatedAt
+    - DateTime? DeletedAt
+
+    + Comment(authorBoardMemberId, cardId, content)
+    + UpdateContent(string content)
+    + Delete()
+}
+
+class Attachment {
+    - Guid Id
+    - Guid CardId
+    - Guid UploadedByBoardMemberId
+    - string FileName
+    - string ContentType
+    - string StorageKey
+    - decimal SizeBytes
+    - DateTime CreatedAt
+    - DateTime? DeletedAt
+
+    + Attachment(cardId, uploadedBy, fileName, contentType, storageKey, sizeBytes)
+    + Delete()
+}
+
+' =========================
+' RELATIONSHIPS
+' =========================
+
+Card "1" --> "0..*" CardMember : possui
+Card "1" --> "0..*" CardTag : possui
+Card "1" --> "0..*" Comment : possui
+Card "1" --> "0..*" Attachment : possui
+
+' =========================
+' EXTERNAL REFERENCES
+' =========================
+
+note top of Card
+    BoardListId referencia uma lista
+    pertencente ao módulo Boards.
+end note
+
+note right of CardMember
+    BoardMemberId referencia um membro
+    do quadro, gerenciado por Boards.
+end note
+
+note right of CardTag
+    TagId referencia uma etiqueta
+    gerenciada pelo módulo Boards.
+end note
+
+note right of Comment
+    AuthorBoardMemberId referencia
+    o membro que escreveu o comentário.
+end note
+
+note right of Attachment
+    UploadedByBoardMemberId referencia
+    o membro que enviou o anexo.
+end note
+
+@enduml

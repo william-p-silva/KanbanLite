@@ -1,0 +1,175 @@
+
+@startuml "Boards"
+skinparam classAttributeIconSize 0
+hide circle
+
+' =========================
+' ENUMS
+' =========================
+
+enum Color {
+    Red
+    Green
+    Blue
+    Yellow
+    Purple
+    Orange
+    Gray
+}
+
+enum BoardStatus {
+    Active
+    Archived
+}
+
+enum BoardVisibility {
+    Private
+    Organization
+    Public
+}
+
+enum BoardRole {
+    Owner
+    Admin
+    Editor
+    Viewer
+}
+
+enum InvitationStatus {
+    Pending
+    Accepted
+    Declined
+    Expired
+    Canceled
+}
+
+' =========================
+' ENTITIES
+' =========================
+
+class Board {
+    - Guid Id
+    - Guid? OrganizationId
+    - string Title
+    - string Description
+    - BoardStatus Status
+    - BoardVisibility Visibility
+    - Color CoverColor
+    - DateTime CreatedAt
+    - DateTime? UpdatedAt
+    - DateTime? DeletedAt
+
+    + Board(title, description, visibility, coverColor, organizationId?)
+    + UpdateTitle(string title)
+    + UpdateDescription(string description)
+    + ChangeVisibility(BoardVisibility visibility)
+    + ChangeCoverColor(Color color)
+    + Archive()
+    + Reactivate()
+    + Delete()
+}
+
+class Tag {
+    - Guid Id
+    - Guid BoardId
+    - string Name
+    - Color Color
+    - bool IsFixed
+    - DateTime CreatedAt
+    - DateTime? DeletedAt
+
+    + Tag(boardId, name, color)
+    + UpdateName(string name)
+    + ChangeColor(Color color)
+    + MarkAsFixed()
+    + UnmarkAsFixed()
+    + Delete()
+}
+
+class BoardList {
+    - Guid Id
+    - Guid BoardId
+    - string Title
+    - string Description
+    - decimal Position
+    - bool IsFixed
+    - DateTime? ArchivedAt
+    - Color Color
+    - DateTime CreatedAt
+    - DateTime? DeletedAt
+
+    + BoardList(boardId, title, position)
+    + UpdateTitle(string title)
+    + UpdateDescription(string description)
+    + ChangePosition(decimal position)
+    + ChangeColor(Color color)
+    + Archive()
+    + Unarchive()
+    + Delete()
+}
+
+class BoardMember {
+    - Guid Id
+    - Guid BoardId
+    - Guid UserId
+    - BoardRole Role
+    - bool IsFavorite
+    - DateTime CreatedAt
+    - DateTime? DeletedAt
+
+    + BoardMember(boardId, userId, role)
+    + ChangeRole(BoardRole role)
+    + AddToFavorites()
+    + RemoveFromFavorites()
+    + ExitBoard()
+}
+
+class BoardInvitation {
+    - Guid Id
+    - Guid BoardId
+    - Guid InvitedByBoardMemberId
+    - string Email
+    - BoardRole Role
+    - string TokenHash
+    - DateTime ExpiresAt
+    - InvitationStatus Status
+    - DateTime CreatedAt
+    - DateTime? RespondedAt
+
+    + BoardInvitation(boardId, invitedBy, email, role, tokenHash)
+    + AcceptInvitation()
+    + DeclineInvitation()
+    + ExpireInvitation()
+    + CancelInvitation()
+}
+
+' =========================
+' RELATIONSHIPS
+' =========================
+
+Board "1" --> "0..*" BoardList : possui
+Board "1" --> "0..*" Tag : possui
+Board "1" --> "1..*" BoardMember : possui
+Board "1" --> "0..*" BoardInvitation : possui
+
+BoardMember --> BoardRole
+BoardInvitation --> BoardRole
+BoardInvitation --> InvitationStatus
+Board --> BoardStatus
+Board --> BoardVisibility
+Board --> Color
+BoardList --> Color
+Tag --> Color
+
+note bottom of BoardList
+    Os cartões pertencentes às listas
+    são gerenciados pelo módulo Cards.
+end note
+
+note bottom of Tag
+    As etiquetas são definidas neste módulo.
+    Cards utiliza seus identificadores
+    para associá-las aos cartões.
+end note
+
+@enduml
