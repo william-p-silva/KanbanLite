@@ -4,13 +4,14 @@ using KanbanLite.Identity.Domain.Enums;
 using KanbanLite.Identity.Domain.ValueObjects;
 using KanbanLite.SharedKernel.Entity;
 using KanbanLite.SharedKernel.Exceptions;
+using KanbanLite.SharedKernel.ValueObjects;
 
 namespace KanbanLite.Identity.Domain.Entity;
 
 public sealed class User : EntityBase
 {
-    public Name Name { get; private set; } = new Name();
-    public Email Email { get; private set; } = new Email();
+    public Name Name { get; private set; } = Name.Create(string.Empty);
+    public Email Email { get; private set; } = Email.Create(string.Empty);
     public string PasswordHash { get; set; } = string.Empty;
     public SystemRole SystemRole { get; private set; }
     public Status Status { get; private set; }

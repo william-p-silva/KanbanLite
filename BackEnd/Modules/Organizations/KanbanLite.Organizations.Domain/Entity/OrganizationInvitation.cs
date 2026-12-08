@@ -1,7 +1,7 @@
 ﻿
 using KanbanLite.Organizations.Domain.Enums;
-using KanbanLite.Organizations.Domain.ValueObjects;
 using KanbanLite.SharedKernel.Entity;
+using KanbanLite.SharedKernel.ValueObjects;
 
 namespace KanbanLite.Organizations.Domain.Entity;
 
@@ -9,7 +9,7 @@ public class OrganizationInvitation : EntityBase
 {
     public Guid OrganizationId { get; private set; }
     public Guid InvitedByUserId { get; private set; }
-    public Email Email { get; private set; } = new Email();
+    public Email Email { get; private set; } = Email.Create(string.Empty);
     public OrganizationRole Role { get; private set; }
     public string TokenHash { get; private set; } = string.Empty;
     public InvitationStatus Status { get; private set; }

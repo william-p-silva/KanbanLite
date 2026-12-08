@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\KanbanLite.SharedKernel\KanbanLite.SharedKernel.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -1,5 +1,6 @@
 ﻿using KanbanLite.Identity.Domain.Entity;
 using KanbanLite.Identity.Domain.ValueObjects;
+using KanbanLite.SharedKernel.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
