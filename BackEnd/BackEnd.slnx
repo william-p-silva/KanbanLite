@@ -1,11 +1,35 @@
 <Solution>
+  <Folder Name="/Itens de Solução/">
+    <File Path="Directory.Packages.props" />
+  </Folder>
   <Folder Name="/Modules/" />
+  <Folder Name="/Modules/Boards/">
+    <Project Path="Modules/Boards/KanbanLite.Boards.Application/KanbanLite.Boards.Application.csproj" Id="9a769b5d-ba70-4210-8457-9f27a8daf1f1" />
+    <Project Path="Modules/Boards/KanbanLite.Boards.Domain/KanbanLite.Boards.Domain.csproj" Id="612c869b-7ed7-4577-b73a-dba3e82fa7a3" />
+    <Project Path="Modules/Boards/KanbanLite.Boards.Infrastructure/KanbanLite.Boards.Infrastructure.csproj" Id="67e646a1-6571-470e-9d19-9e98a1f7503a" />
+    <Project Path="Modules/Boards/KanbanLite.Boards.Presentation/KanbanLite.Boards.Presentation.csproj" Id="41dfa3e9-d546-4e49-b162-0f9b07acc5f4" />
+    <Project Path="Modules/Boards/KanbanLite.Boards.PublicApi/KanbanLite.Boards.PublicApi.csproj" Id="5d7d2d1c-d2ba-4017-a217-ac449402010d" />
+  </Folder>
   <Folder Name="/Modules/Identity/">
     <Project Path="Modules/Identity/KanbanLite.Identity.Application/KanbanLite.Identity.Application.csproj" />
     <Project Path="Modules/Identity/KanbanLite.Identity.Domain/KanbanLite.Identity.Domain.csproj" />
     <Project Path="Modules/Identity/KanbanLite.Identity.Infrastructure/KanbanLite.Identity.Infrastructure.csproj" />
     <Project Path="Modules/Identity/KanbanLite.Identity.Presentation/KanbanLite.Identity.Presentation.csproj" />
     <Project Path="Modules/Identity/KanbanLite.Identity.PublicApi/KanbanLite.Identity.PublicApi.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Notifications/">
+    <Project Path="Modules/Notifications/KanbanLite.Notifications.Application/KanbanLite.Notifications.Application.csproj" Id="7c3be146-a945-4e9c-8d3f-eb37ef4059a8" />
+    <Project Path="Modules/Notifications/KanbanLite.Notifications.Domain/KanbanLite.Notifications.Domain.csproj" Id="c02c7bc1-7fed-430a-b52f-06fefd3b6272" />
+    <Project Path="Modules/Notifications/KanbanLite.Notifications.Infrastructure/KanbanLite.Notifications.Infrastructure.csproj" Id="809a1d4e-891a-47b0-b08d-c2c6dc153e25" />
+    <Project Path="Modules/Notifications/KanbanLite.Notifications.Presentation/KanbanLite.Notifications.Presentation.csproj" Id="8a7b7d18-1ec8-4a63-bf74-4f12952bb9f5" />
+    <Project Path="Modules/Notifications/KanbanLite.Notifications.PublicApi/KanbanLite.Notifications.PublicApi.csproj" Id="1a56e344-4ebf-46f8-8936-54c9a05112f7" />
+  </Folder>
+  <Folder Name="/Modules/Organizations/">
+    <Project Path="Modules/Organizations/KanbanLite.Organizations.Application/KanbanLite.Organizations.Application.csproj" Id="cf7fab44-4756-4709-b6e7-186b621bb1af" />
+    <Project Path="Modules/Organizations/KanbanLite.Organizations.Domain/KanbanLite.Organizations.Domain.csproj" Id="ea9a8dc3-2644-425e-ad78-675f429d81c7" />
+    <Project Path="Modules/Organizations/KanbanLite.Organizations.Infrastructure/KanbanLite.Organizations.Infrastructure.csproj" Id="43d3cee1-279c-41ef-ac59-294d0d851db6" />
+    <Project Path="Modules/Organizations/KanbanLite.Organizations.Presentation/KanbanLite.Organizations.Presentation.csproj" Id="a3c0e8e1-55f4-41ab-9e29-4f08605c0a7d" />
+    <Project Path="Modules/Organizations/KanbanLite.Organizations.PublicApi/KanbanLite.Organizations.PublicApi.csproj" Id="f45e7e1d-67b6-4680-8fed-78a5ac3ed377" />
   </Folder>
   <Project Path="KanbanLite.Host/KanbanLite.Host.csproj" />
   <Project Path="KanbanLite.SharedKernel/KanbanLite.SharedKernel.csproj" Id="07e810e7-29ad-4eda-9743-a72c856e8931" />

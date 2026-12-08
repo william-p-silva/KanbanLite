@@ -16,7 +16,7 @@ public sealed record Email
         if (string.IsNullOrWhiteSpace(value))
             throw new InvalidStateException("Email cannot be null or empty.");
 
-        var email = value.Trim();
+        var email = value.Trim().ToLowerInvariant();
         if (email.Length < 5 || email.Length > 250)
             throw new InvalidStateException("Email must be between 5 and 250 characters long.");
 

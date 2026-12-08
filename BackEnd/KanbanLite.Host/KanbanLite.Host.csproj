@@ -8,12 +8,16 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Modules\Identity\KanbanLite.Identity.Infrastructure\KanbanLite.Identity.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Identity\KanbanLite.Identity.Presentation\KanbanLite.Identity.Presentation.csproj" />
+    <ProjectReference Include="..\Modules\Notifications\KanbanLite.Notifications.Infrastructure\KanbanLite.Notifications.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Notifications\KanbanLite.Notifications.Presentation\KanbanLite.Notifications.Presentation.csproj" />
+    <ProjectReference Include="..\Modules\Organizations\KanbanLite.Organizations.Domain\KanbanLite.Organizations.Domain.csproj" />
+    <ProjectReference Include="..\Modules\Organizations\KanbanLite.Organizations.Infrastructure\KanbanLite.Organizations.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

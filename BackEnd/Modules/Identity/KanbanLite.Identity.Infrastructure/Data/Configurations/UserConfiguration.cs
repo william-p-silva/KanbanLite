@@ -22,10 +22,12 @@ internal class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.Property(u => u.Email)
             .HasConversion(
-            email => email.Value,
-            value => Email.Create(value))
+                email => email.Value,
+                value => Email.Create(value))
             .IsRequired()
             .HasMaxLength(250);
+        builder.HasIndex(u => u.Email)
+            .IsUnique();
 
         builder.Property(u => u.PasswordHash)
             .HasMaxLength(255)

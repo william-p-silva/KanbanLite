@@ -1,4 +1,4 @@
-using KanbanLite.Identity.Infrastructure;
+using KanbanLite.Host.Dependencies;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,7 +8,7 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddIdentityModule(builder.Configuration);
+builder.Services.AddModules(builder.Configuration);
 
 var app = builder.Build();
 
