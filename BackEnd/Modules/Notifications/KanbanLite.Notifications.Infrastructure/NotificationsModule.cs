@@ -1,4 +1,5 @@
 ﻿using KanbanLite.Notifications.Infrastructure.Data.Context;
+using KanbanLite.SharedKernel.Exceptions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,9 +12,9 @@ public static class NotificationsModule
         this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("KanbanLite")
-                   ?? throw new InvalidOperationException(
-                       "Connection string 'KanbanLite' não encontrada.");
-        
+           ?? throw new InvalidStateException(
+               "Connection string 'KanbanLite' não encontrada.");
+
         services.AddDbContext<NotificationsDbContext>(options =>
             options.UseSqlServer(
                 connectionString,

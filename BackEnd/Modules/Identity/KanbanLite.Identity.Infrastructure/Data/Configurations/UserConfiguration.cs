@@ -13,7 +13,9 @@ internal class UserConfiguration : IEntityTypeConfiguration<User>
         builder.ToTable("Users");
 
         builder.HasKey(u => u.Id);
-        
+        builder.Property(x => x.Id)
+            .ValueGeneratedNever();
+
         builder.Property(u => u.Name)
             .HasConversion(
                 name => name.Value,

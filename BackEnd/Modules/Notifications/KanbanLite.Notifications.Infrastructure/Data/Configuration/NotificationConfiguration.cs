@@ -13,6 +13,8 @@ internal class NotificationConfiguration : IEntityTypeConfiguration<Notification
         builder.ToTable("Notifications");
 
         builder.HasKey(n => n.Id);
+        builder.Property(x => x.Id)
+            .ValueGeneratedNever();
 
         builder.Property(n => n.UserId)
             .IsRequired();

@@ -1,4 +1,5 @@
 ﻿using KanbanLite.Identity.Infrastructure.Data.Context;
+using KanbanLite.SharedKernel.Exceptions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,8 +12,8 @@ public static class IdentityModule
         this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("KanbanLite")
-                   ?? throw new InvalidOperationException(
-                       "Connection string 'KanbanLite' não encontrada.");
+           ?? throw new InvalidStateException(
+               "Connection string 'KanbanLite' não encontrada.");
 
         services.AddDbContext<IdentityDbContext>(options =>
             options.UseSqlServer(

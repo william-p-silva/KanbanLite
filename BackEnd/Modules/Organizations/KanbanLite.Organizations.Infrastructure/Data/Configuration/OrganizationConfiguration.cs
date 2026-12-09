@@ -12,6 +12,8 @@ internal class OrganizationConfiguration : IEntityTypeConfiguration<Organization
         builder.ToTable("Organizations");
 
         builder.HasKey(o => o.Id);
+        builder.Property(x => x.Id)
+            .ValueGeneratedNever();
 
         builder.Property(o => o.Title)
             .IsRequired()

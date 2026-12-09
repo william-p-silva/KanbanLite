@@ -13,6 +13,8 @@ internal class OrganizationInvitationConfiguration : IEntityTypeConfiguration<Or
         builder.ToTable("OrganizationInvitations");
 
         builder.HasKey(i => i.Id);
+        builder.Property(x => x.Id)
+            .ValueGeneratedNever();
 
         builder.Property(i => i.OrganizationId)
             .IsRequired();

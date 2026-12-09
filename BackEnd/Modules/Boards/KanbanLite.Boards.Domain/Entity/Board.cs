@@ -16,6 +16,16 @@ public class Board : AggregateRoot
     public DateTime? UpdatedAt { get; private set; }
     public DateTime? DeletedAt { get; private set; }
 
+    private readonly List<BoardInvitation> _invitations = new();
+    private readonly List<BoardList> _boardLists = new();
+    private readonly List<BoardMember> _members = new();
+    private readonly List<Tag> _tags = new();
+
+    public IReadOnlyCollection<BoardInvitation> Invitations => _invitations.AsReadOnly();
+    public IReadOnlyCollection<BoardList> BoardLists => _boardLists.AsReadOnly();
+    public IReadOnlyCollection<BoardMember> Members => _members.AsReadOnly();
+    public IReadOnlyCollection<Tag> Tags => _tags.AsReadOnly();
+
     internal Board() { }
 
     private Board(

@@ -12,6 +12,8 @@ internal class OrganizationMemberConfiguration : IEntityTypeConfiguration<Organi
         builder.ToTable("OrganizationMembers");
 
         builder.HasKey(m => m.Id);
+        builder.Property(x => x.Id)
+            .ValueGeneratedNever();
 
         builder.HasIndex(m => new { m.OrganizationId, m.UserId }).IsUnique();
 
