@@ -11,8 +11,8 @@ namespace KanbanLite.Identity.Domain.Entity;
 
 public sealed class User : EntityBase
 {
-    public Name Name { get; private set; } = Name.Create(string.Empty);
-    public Email Email { get; private set; } = Email.Create(string.Empty);
+    public Name Name { get; private set; } = null!;
+    public Email Email { get; private set; } = null!;
     public string PasswordHash { get; set; } = string.Empty;
     public SystemRole SystemRole { get; private set; }
     public Status Status { get; private set; }
@@ -42,9 +42,22 @@ public sealed class User : EntityBase
         SystemRole role,
         string passwordHash)
     {
-        if (string.IsNullOrWhiteSpace(passwordHash))
-            throw new BusinessRuleException("Password hash cannot be null or empty.", code: "user.create");
+        if (!IsValidBcryptHash(passwordHash))
+            throw new BusinessRuleException(
+                "The password hash is not a valid BCrypt hash",
+                code: "Identity.User.Create.Password");
 
         return new User(Guid.NewGuid(),name, email, role, passwordHash);
+    }
+
+    private static bool IsValidBcryptHash(string hash)
+    {
+        if (string.IsNullOrWhiteSpace(hash))
+            return false;
+
+        return System.Text.RegularExpressions.Regex.IsMatch(
+            hash,
+            @"^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$"
+        );
     }
 }

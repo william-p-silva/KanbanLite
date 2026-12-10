@@ -3,6 +3,7 @@ using KanbanLite.SharedKernel.Exceptions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace KanbanLite.Boards.Infrastructure;
 
@@ -28,3 +29,16 @@ public static class BoardsModule
         return services;
     }
 }
+
+
+
+//dotnet ef migrations add InitialCreate `
+//  --project Modules\Boards\KanbanLite.Boards.Infrastructure `
+//  --startup-project KanbanLite.Host `
+//  --context BoardsDbContext `
+//  --output-dir Migrations
+
+//dotnet ef database update `
+//  --project Modules\Boards\KanbanLite.Boards.Infrastructure `
+//  --startup-project KanbanLite.Host `
+//  --context BoardsDbContext

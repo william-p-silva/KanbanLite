@@ -10,9 +10,15 @@
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="Moq" />
 		<PackageReference Include="xunit" />
 		<PackageReference Include="xunit.runner.visualstudio" />
 		<PackageReference Include="coverlet.collector" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\KanbanLite.Identity.Application\KanbanLite.Identity.Application.csproj" />
+	  <ProjectReference Include="..\..\KanbanLite.Identity.Domain\KanbanLite.Identity.Domain.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

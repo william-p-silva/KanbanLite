@@ -15,10 +15,10 @@ public class Organization : AggregateRoot
     public DateTime? DeletedAt { get; private set; }
 
     private readonly List<OrganizationMember> _members = new();
-    private readonly List<OrganizationInvitation> _invitation = new();
+    private readonly List<OrganizationInvitation> _invitations = new();
 
     public IReadOnlyCollection<OrganizationMember> Members => _members.AsReadOnly();
-    public IReadOnlyCollection<OrganizationInvitation> Invitations => _invitation.AsReadOnly();
+    public IReadOnlyCollection<OrganizationInvitation> Invitations => _invitations.AsReadOnly();
 
     private Organization() { }
 

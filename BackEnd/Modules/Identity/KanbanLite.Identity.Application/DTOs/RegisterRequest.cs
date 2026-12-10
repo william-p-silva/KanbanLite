@@ -6,8 +6,8 @@ namespace KanbanLite.Identity.Application.DTOs;
 
 public sealed record RegisterRequest
 {
-    public string Name { get; set; } = string.Empty;
-    public string Email { get; private set; } = string.Empty;
-    public string Password { get; set; } = string.Empty;
-    public SystemRole Role { get; set; }
+    public required string Name { get; set; } 
+    public required string Email { get; set; }
+    public required string Password { get; set; }
+    public required SystemRole Role { get; set; }
 }

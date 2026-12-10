@@ -11,7 +11,7 @@ public class BoardInvitation : EntityBase
 {
     public Guid BoardId { get; private set; }
     public Guid InvitedByBoardMemberId { get; private set; }
-    public Email Email { get; private set; } = Email.Create(string.Empty);
+    public Email Email { get; private set; } = null!;
     public BoardRole Role { get; private set; }
     public InvitationStatus Status { get; private set; }
     public string TokenHash { get; private set; } = string.Empty;

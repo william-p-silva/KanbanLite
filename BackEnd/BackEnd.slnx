@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Itens de Solução/">
     <File Path="Directory.Packages.props" />
+    <File Path="GerenciamentoMigrations.md" />
   </Folder>
   <Folder Name="/Modules/" />
   <Folder Name="/Modules/Boards/">

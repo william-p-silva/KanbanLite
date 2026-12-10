@@ -4,6 +4,7 @@ using KanbanLite.Identity.Application.Interfaces.Repository;
 using KanbanLite.Identity.Domain.Entity;
 using KanbanLite.Identity.Domain.Enums;
 using KanbanLite.Identity.Infrastructure.Data.Context;
+using KanbanLite.SharedKernel.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 
 namespace KanbanLite.Identity.Infrastructure.Data.Repositorys;
@@ -25,11 +26,11 @@ public class UserRepository(IdentityDbContext context) : IUserRepository
     }
 
     public async Task<User?> FindByEmailAsync(
-        string email, Status? status = null, CancellationToken cancellation = default)
+        Email email, Status? status = null, CancellationToken cancellation = default)
     {
         return await context.Users
             .AsTracking()
-            .FirstOrDefaultAsync(x => x.Email.Value == email 
+            .FirstOrDefaultAsync(x => x.Email == email 
                 && (status == null || x.Status == status), cancellation);
     }
 

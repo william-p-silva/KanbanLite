@@ -19,15 +19,17 @@ public sealed record Name
     public static Name Create(string value)
     {
         if (string.IsNullOrWhiteSpace(value))
-            throw new InvalidStateException("Name cannot be null or empty.");
+            throw new BusinessRuleException("Name cannot be null or empty.", 
+                code: "Identity.Name");
 
         var name = value.Trim();
 
         if (name.Length < 3 || name.Length > 150)
-            throw new InvalidStateException("Name must be between 3 and 150 characters long.");
+            throw new BusinessRuleException("Name must be between 3 and 150 characters long.", 
+                code: "Identity.Name");
 
         if (!NomeRegex.IsMatch(name))
-            throw new InvalidStateException("Name Invalid.");
+            throw new BusinessRuleException("Name Invalid.", code: "Identity.Name");
 
         return new Name(name);
     }

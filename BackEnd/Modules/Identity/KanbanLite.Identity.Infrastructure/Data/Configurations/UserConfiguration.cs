@@ -33,7 +33,7 @@ internal class UserConfiguration : IEntityTypeConfiguration<User>
             .IsUnique();
 
         builder.Property(u => u.PasswordHash)
-            .HasMaxLength(255)
+            .HasMaxLength(60)
             .IsRequired();
 
         builder.Property(u => u.SystemRole)
