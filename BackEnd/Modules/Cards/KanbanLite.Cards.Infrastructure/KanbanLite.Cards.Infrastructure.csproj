@@ -11,7 +11,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\..\..\KanbanLite.Cards.Domain\KanbanLite.Cards.Domain.csproj" />
+	  <ProjectReference Include="..\KanbanLite.Cards.Domain\KanbanLite.Cards.Domain.csproj" />
 	</ItemGroup>
 
 
