@@ -5,6 +5,7 @@ using KanbanLite.Identity.Domain.ValueObjects;
 using KanbanLite.SharedKernel.Entity;
 using KanbanLite.SharedKernel.Exceptions;
 using KanbanLite.SharedKernel.ValueObjects;
+using System.Data;
 
 namespace KanbanLite.Identity.Domain.Entity;
 
@@ -22,31 +23,28 @@ public sealed class User : EntityBase
     internal User() { }
 
     private User(
+        Guid id,
         string name, 
-        string email, 
-        string passwordHash, 
-        Status status) : base(Guid.NewGuid())
+        string email,
+        SystemRole role,
+        string passwordHash) : base(id)
     {
-        Id = Guid.NewGuid();
         Name = Name.Create(name);
         Email = Email.Create(email);
         PasswordHash = passwordHash;
-        Status = status;
-        CreatedAt = DateTime.UtcNow;
+        SystemRole = role;
+        Status = Status.Active;
     }
 
     public static User Create(
         string name,
         string email,
-        string passwordHash,
-        Status status)
+        SystemRole role,
+        string passwordHash)
     {
         if (string.IsNullOrWhiteSpace(passwordHash))
-            throw new InvalidStateException("Password hash cannot be null or empty.", code: "user.create");
+            throw new BusinessRuleException("Password hash cannot be null or empty.", code: "user.create");
 
-        if (status != Status.Active)
-            throw new BusinessRuleException("Only active users can be created.", code: "user.create");
-
-        return new User(name, email, passwordHash, status);
+        return new User(Guid.NewGuid(),name, email, role, passwordHash);
     }
 }

@@ -9,7 +9,7 @@ namespace KanbanLite.Boards.Infrastructure;
 public static class BoardsModule
 {
     public static IServiceCollection AddBoardsModule(
-        IServiceCollection services, 
+        this IServiceCollection services, 
         IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("KanbanLite")

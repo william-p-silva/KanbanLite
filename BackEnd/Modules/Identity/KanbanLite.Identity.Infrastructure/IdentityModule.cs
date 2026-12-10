@@ -1,4 +1,9 @@
-﻿using KanbanLite.Identity.Infrastructure.Data.Context;
+﻿using KanbanLite.Identity.Application.Interfaces.Repository;
+using KanbanLite.Identity.Application.Interfaces.Security;
+using KanbanLite.Identity.Application.UseCases;
+using KanbanLite.Identity.Infrastructure.Data.Context;
+using KanbanLite.Identity.Infrastructure.Data.Repositorys;
+using KanbanLite.Identity.Infrastructure.Security;
 using KanbanLite.SharedKernel.Exceptions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -22,6 +27,17 @@ public static class IdentityModule
                     sqlOptions.MigrationsHistoryTable(
                         "__EFMigrationsHistory",
                         "Identity")));
+
+        //Security
+        services.AddScoped<IPasswordHasher, PasswordHasher>();
+        
+        //Repositorys
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+        //UseCases
+        services.AddScoped<RegisterUseCase>();
+
 
         return services;
     }

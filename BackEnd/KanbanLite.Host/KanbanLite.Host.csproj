@@ -14,6 +14,8 @@
   <ItemGroup>
     <ProjectReference Include="..\Modules\Boards\KanbanLite.Boards.Infrastructure\KanbanLite.Boards.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Boards\KanbanLite.Boards.Presentation\KanbanLite.Boards.Presentation.csproj" />
+    <ProjectReference Include="..\Modules\Cards\KanbanLite.Cards.Infrastructure\KanbanLite.Cards.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Cards\KanbanLite.Cards.Presentation\KanbanLite.Cards.Presentation.csproj" />
     <ProjectReference Include="..\Modules\Identity\KanbanLite.Identity.Infrastructure\KanbanLite.Identity.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Identity\KanbanLite.Identity.Presentation\KanbanLite.Identity.Presentation.csproj" />
     <ProjectReference Include="..\Modules\Notifications\KanbanLite.Notifications.Infrastructure\KanbanLite.Notifications.Infrastructure.csproj" />

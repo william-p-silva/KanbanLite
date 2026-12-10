@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace KanbanLite.Boards.Infrastructure.Data.Context;
 
-internal class BoardsDbContext(DbContextOptions<BoardsDbContext> options) : DbContext(options)
+public class BoardsDbContext(DbContextOptions<BoardsDbContext> options) : DbContext(options)
 {
     public DbSet<Board> Boards => Set<Board>();
     public DbSet<BoardInvitation> BoardInvitations => Set<BoardInvitation>();

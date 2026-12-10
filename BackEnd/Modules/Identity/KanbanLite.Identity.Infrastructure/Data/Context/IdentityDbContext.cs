@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace KanbanLite.Identity.Infrastructure.Data.Context;
 
 
-internal class IdentityDbContext(DbContextOptions<IdentityDbContext> options) : DbContext(options)
+public class IdentityDbContext(DbContextOptions<IdentityDbContext> options) : DbContext(options)
 {
     public DbSet<User> Users => Set<User>();
 

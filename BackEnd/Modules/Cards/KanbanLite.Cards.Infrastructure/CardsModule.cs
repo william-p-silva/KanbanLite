@@ -9,7 +9,7 @@ namespace KanbanLite.Cards.Infrastructure;
 public static class CardsModule
 {
     public static IServiceCollection AddCardsModule(
-        IServiceCollection services, 
+        this IServiceCollection services, 
         IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("KanbanLite")
