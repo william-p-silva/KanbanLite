@@ -1,5 +1,38 @@
 ﻿# Gerenciamento de Migrations — KanbanLite
 
+```
+Rodar migration em todos os modulos
+
+$startup = "KanbanLite.Host"
+$modules = "Identity", "Organizations", "Boards", "Cards", "Notifications"
+
+foreach ($m in $modules) {
+    $proj = "Modules\$m\KanbanLite.$m.Infrastructure"
+
+    dotnet ef migrations add InitialCreate `
+        --project $proj `
+        --startup-project $startup `
+        --context "${m}DbContext" `
+        --output-dir Migrations
+
+    dotnet ef database update `
+        --project $proj `
+        --startup-project $startup `
+        --context "${m}DbContext"
+}
+
+Rodar migration em um modulo
+
+$proj = "Modules\Organizations\KanbanLite.Organizations.Infrastructure"
+dotnet ef migrations add InitialCreate `
+  --project $proj --startup-project KanbanLite.Host `
+  --context OrganizationsDbContext --output-dir Migrations
+dotnet ef database update `
+  --project $proj --startup-project KanbanLite.Host `
+  --context OrganizationsDbContext
+```
+
+
 Este documento explica como criar e aplicar migrations do Entity Framework Core nos módulos do **KanbanLite**, utilizando o Package Manager Console ou o terminal com PowerShell.
 
 Como o projeto utiliza a arquitetura de **Monólito Modular**, cada módulo possui seu próprio `DbContext`, projeto de infraestrutura e histórico de migrations.

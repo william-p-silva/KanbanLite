@@ -5,6 +5,7 @@ using KanbanLite.Identity.Application.UseCases;
 using KanbanLite.Identity.Domain.Entity;
 using KanbanLite.Identity.Domain.Enums;
 using KanbanLite.Identity.UnitTests.Fixtures;
+using KanbanLite.SharedKernel.ValueObjects;
 using Moq;
 
 namespace KanbanLite.Identity.UnitTests.UseCases;
@@ -25,7 +26,8 @@ public class RegisterUseCaseTest
     {
         var request = UserFixture.CreateRequestRegister(name, email, password, role);
 
-        _userRepository.Setup(x => x.FindByEmailAsync(request.Email)).ReturnsAsync((User?) null);
+        var emailvo = Email.Create(request.Email);
+        _userRepository.Setup(x => x.FindByEmailAsync(emailvo)).ReturnsAsync((User?) null);
 
         _passwordHasher.Setup(x => x.GenerateHash(request.Password))
             .Returns("$2b$11$XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
@@ -38,7 +40,7 @@ public class RegisterUseCaseTest
 
         await useCase.ExecuteAsync(request, It.IsAny<CancellationToken>());
 
-        _userRepository.Verify(x => x.FindByEmailAsync(It.IsAny<string>()), Times.Once);
+        _userRepository.Verify(x => x.FindByEmailAsync(It.IsAny<Email>()), Times.Once);
         _passwordHasher.Verify(x => x.GenerateHash(It.IsAny<string>()), Times.Once);
     }
 }

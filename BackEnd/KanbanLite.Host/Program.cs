@@ -1,29 +1,41 @@
 using KanbanLite.Host.Dependencies;
+using KanbanLite.Host.Middlewares;
 using KanbanLite.Identity.Domain.Enums;
 using KanbanLite.Identity.Presentation.Endpoints;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+
+builder.Services.AddOpenApiDocumentation();
 
 builder.Services.AddModules(builder.Configuration);
+builder.Services.AddJwtAuthentication(builder.Configuration);
+
+builder.Services.AddExceptionHandler<ExceptionHandler>();
+builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+app.UseExceptionHandler();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference();
+    app.MapScalarApiReference(options =>
+    {
+        options
+            .WithTitle("KanbanLite API")
+            .WithClassicLayout()
+            .WithTheme(ScalarTheme.Alternate)
+            .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient);
+    });
 }
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
@@ -34,32 +46,3 @@ api.AddEndpoints();
 
 app.Run();
 
-//Rodar migration em todos os modulos
-
-//$startup = "KanbanLite.Host"
-//$modules = "Identity", "Organizations", "Boards", "Cards", "Notifications"
-
-//foreach ($m in $modules) {
-//    $proj = "Modules\$m\KanbanLite.$m.Infrastructure"
-
-//    dotnet ef migrations add InitialCreate `
-//        --project $proj `
-//        --startup-project $startup `
-//        --context "${m}DbContext" `
-//        --output-dir Migrations
-
-//    dotnet ef database update `
-//        --project $proj `
-//        --startup-project $startup `
-//        --context "${m}DbContext"
-//}
-
-//Rodar migration em um modulo
-
-//$proj = "Modules\Organizations\KanbanLite.Organizations.Infrastructure"
-//dotnet ef migrations add InitialCreate `
-//  --project $proj --startup-project KanbanLite.Host `
-//  --context OrganizationsDbContext --output-dir Migrations
-//dotnet ef database update `
-//  --project $proj --startup-project KanbanLite.Host `
-//  --context OrganizationsDbContext
