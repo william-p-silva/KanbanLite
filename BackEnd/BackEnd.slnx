@@ -42,6 +42,9 @@
     <Project Path="Modules/Organizations/KanbanLite.Organizations.Presentation/KanbanLite.Organizations.Presentation.csproj" Id="a3c0e8e1-55f4-41ab-9e29-4f08605c0a7d" />
     <Project Path="Modules/Organizations/KanbanLite.Organizations.PublicApi/KanbanLite.Organizations.PublicApi.csproj" Id="f45e7e1d-67b6-4680-8fed-78a5ac3ed377" />
   </Folder>
+  <Folder Name="/Modules/Organizations/Tests/">
+    <Project Path="Modules/Organizations/Tests/KanbanLite.Organizations.UnitTests/KanbanLite.Organizations.UnitTests.csproj" Id="8c4820f8-5bf1-486b-b1ad-38a2814a773f" />
+  </Folder>
   <Project Path="KanbanLite.Host/KanbanLite.Host.csproj" />
   <Project Path="KanbanLite.SharedKernel/KanbanLite.SharedKernel.csproj" Id="07e810e7-29ad-4eda-9743-a72c856e8931" />
 </Solution>

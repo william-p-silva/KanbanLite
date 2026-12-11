@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\KanbanLite.Identity.Domain\KanbanLite.Identity.Domain.csproj" />
+    <ProjectReference Include="..\KanbanLite.Identity.PublicApi\KanbanLite.Identity.PublicApi.csproj" />
   </ItemGroup>
 
 </Project>

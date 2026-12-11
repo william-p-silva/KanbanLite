@@ -52,8 +52,16 @@ public class Organization : AggregateRoot
         if (descriptionLength < 3 || descriptionLength > 1000)
             throw new InvalidStateException("Description must be between 3 and 1000 characters.");
 
-        var organization = new Organization(Guid.NewGuid(), title, description);
-        organization._members.Add(OrganizationMember.Create(organization.Id, userId, OrganizationRole.Owner));
+        var organization = new Organization(
+            Guid.NewGuid(), 
+            title, 
+            description);
+
+        organization._members.Add(
+            OrganizationMember.Create(
+                organization.Id, 
+                userId, 
+                OrganizationRole.Owner));
 
         return organization;
     }

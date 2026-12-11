@@ -30,8 +30,4 @@
     <ProjectReference Include="..\Modules\Organizations\KanbanLite.Organizations.Infrastructure\KanbanLite.Organizations.Infrastructure.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
 </Project>

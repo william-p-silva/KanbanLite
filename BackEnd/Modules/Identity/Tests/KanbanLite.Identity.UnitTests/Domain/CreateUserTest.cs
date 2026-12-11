@@ -7,7 +7,7 @@ using KanbanLite.SharedKernel.Exceptions;
 
 namespace KanbanLite.Identity.UnitTests.Domain;
 
-public class CreateUserTest
+public sealed class CreateUserTest
 {
     [Theory]
     [InlineData("William José", "william@gmail.com")]

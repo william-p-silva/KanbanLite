@@ -1,11 +1,13 @@
 ﻿using KanbanLite.Identity.Application.Interfaces.Repository;
 using KanbanLite.Identity.Application.Interfaces.Security;
+using KanbanLite.Identity.Application.PublicServices.Contracts;
 using KanbanLite.Identity.Application.UseCases;
 using KanbanLite.Identity.Application.UseCases.Auth;
 using KanbanLite.Identity.Infrastructure.Data.Context;
 using KanbanLite.Identity.Infrastructure.Data.Repositorys;
 using KanbanLite.Identity.Infrastructure.Security;
 using KanbanLite.Identity.Infrastructure.Settings;
+using KanbanLite.Identity.PublicApi.Contracts;
 using KanbanLite.SharedKernel.Exceptions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -44,6 +46,10 @@ public static class IdentityModule
         //UseCases
         services.AddScoped<RegisterUseCase>();
         services.AddScoped<LoginUseCase>();
+
+
+        //Contracts
+        services.AddScoped<IUserPublicApi, UserPublicApi>();
 
 
         return services;
