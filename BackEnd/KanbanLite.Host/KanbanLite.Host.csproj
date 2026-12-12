@@ -26,8 +26,8 @@
     <ProjectReference Include="..\Modules\Identity\KanbanLite.Identity.Presentation\KanbanLite.Identity.Presentation.csproj" />
     <ProjectReference Include="..\Modules\Notifications\KanbanLite.Notifications.Infrastructure\KanbanLite.Notifications.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Notifications\KanbanLite.Notifications.Presentation\KanbanLite.Notifications.Presentation.csproj" />
-    <ProjectReference Include="..\Modules\Organizations\KanbanLite.Organizations.Domain\KanbanLite.Organizations.Domain.csproj" />
     <ProjectReference Include="..\Modules\Organizations\KanbanLite.Organizations.Infrastructure\KanbanLite.Organizations.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Organizations\KanbanLite.Organizations.Presentation\KanbanLite.Organizations.Presentation.csproj" />
   </ItemGroup>
 
 </Project>

@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace KanbanLite.Organizations.Infrastructure.Data.Context;
 
-internal class OrganizationsDbContext(DbContextOptions<OrganizationsDbContext> options) : DbContext(options)
+public class OrganizationsDbContext(DbContextOptions<OrganizationsDbContext> options) : DbContext(options)
 {
     public DbSet<Organization> Organizations => Set<Organization>();
     public DbSet<OrganizationMember> OrganizationMembers => Set<OrganizationMember>();

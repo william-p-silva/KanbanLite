@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\Identity\KanbanLite.Identity.PublicApi\KanbanLite.Identity.PublicApi.csproj" />
+    <ProjectReference Include="..\KanbanLite.Organizations.Domain\KanbanLite.Organizations.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

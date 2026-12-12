@@ -10,4 +10,8 @@
 		<FrameworkReference Include="Microsoft.AspNetCore.App" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <ProjectReference Include="..\KanbanLite.Organizations.Application\KanbanLite.Organizations.Application.csproj" />
+	</ItemGroup>
+
 </Project>

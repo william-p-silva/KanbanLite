@@ -1,0 +1,24 @@
+﻿
+using KanbanLite.Organizations.Domain.Entity;
+using KanbanLite.Organizations.Domain.Enums;
+
+namespace KanbanLite.Organizations.Application.Interfaces.Repositorys;
+
+public interface IOrganizationRepository
+{
+    Task AddAsync(Organization organization, CancellationToken cancellation = default);
+
+    Task<Organization?> FindByTitle(
+        string title, 
+        OrganizationStatus? organizationStatus = null,
+        CancellationToken cancellation = default);
+
+    Task<Organization?> FindById(
+        Guid id,
+        OrganizationStatus? organizationStatus = null,
+        CancellationToken cancellation = default);
+
+    Task<List<Organization>> GetList(
+        OrganizationStatus? organizationStatus = null,
+        CancellationToken cancellation = default);
+}

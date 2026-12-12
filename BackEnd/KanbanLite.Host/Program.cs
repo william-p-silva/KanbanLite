@@ -10,8 +10,11 @@ builder.Services.AddControllers();
 
 builder.Services.AddOpenApiDocumentation();
 
-builder.Services.AddModules(builder.Configuration);
 builder.Services.AddJwtAuthentication(builder.Configuration);
+
+builder.Services.AddModules(builder.Configuration);
+
+builder.Services.AddCurrentUser();
 
 builder.Services.AddExceptionHandler<ExceptionHandler>();
 builder.Services.AddProblemDetails();

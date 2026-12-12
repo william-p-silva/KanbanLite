@@ -1,5 +1,4 @@
-﻿
-namespace KanbanLite.Organizations.Application.DTOs.Requests;
+﻿namespace KanbanLite.Organizations.Application.DTOs.Organization.Requests;
 
 public sealed record CreateOrganizationRequest
 {

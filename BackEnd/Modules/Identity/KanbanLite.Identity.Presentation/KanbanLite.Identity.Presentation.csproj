@@ -11,7 +11,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <ProjectReference Include="..\..\Organizations\KanbanLite.Organizations.Application\KanbanLite.Organizations.Application.csproj" />
 	  <ProjectReference Include="..\KanbanLite.Identity.Application\KanbanLite.Identity.Application.csproj" />
+	  <ProjectReference Include="..\KanbanLite.Identity.PublicApi\KanbanLite.Identity.PublicApi.csproj" />
 	</ItemGroup>
 
 </Project>

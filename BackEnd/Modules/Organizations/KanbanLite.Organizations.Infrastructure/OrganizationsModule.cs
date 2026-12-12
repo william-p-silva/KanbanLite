@@ -1,4 +1,7 @@
-﻿using KanbanLite.Organizations.Infrastructure.Data.Context;
+﻿using KanbanLite.Organizations.Application.Interfaces.Repositorys;
+using KanbanLite.Organizations.Application.UseCases.OrganizationUseCases;
+using KanbanLite.Organizations.Infrastructure.Data.Context;
+using KanbanLite.Organizations.Infrastructure.Data.Repository;
 using KanbanLite.SharedKernel.Exceptions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -23,6 +26,13 @@ public static class OrganizationsModule
                         "__EFMigrationsHistory",
                         "Organizations"))
             );
+
+        //Repositorys
+        services.AddScoped<IOrganizationRepository, OrganizationRepository>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+        //Use Cases
+        services.AddScoped<CreateOrganizationUseCase>();
 
         return services;
     }
