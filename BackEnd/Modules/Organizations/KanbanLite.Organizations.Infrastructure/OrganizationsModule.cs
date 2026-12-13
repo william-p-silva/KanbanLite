@@ -33,6 +33,7 @@ public static class OrganizationsModule
 
         //Use Cases
         services.AddScoped<CreateOrganizationUseCase>();
+        services.AddScoped<ListOrganizationUseCase>();
 
         return services;
     }

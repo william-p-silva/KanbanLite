@@ -21,4 +21,10 @@ public interface IOrganizationRepository
     Task<List<Organization>> GetList(
         OrganizationStatus? organizationStatus = null,
         CancellationToken cancellation = default);
+
+    Task<List<Organization>> GetListByUserId(
+        Guid userId,
+        OrganizationStatus? organizationStatus = null,
+        bool includeOwner = false,
+        CancellationToken cancellation = default);
 }

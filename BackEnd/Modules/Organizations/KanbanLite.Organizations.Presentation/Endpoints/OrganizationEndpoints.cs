@@ -3,8 +3,10 @@
 using KanbanLite.Organizations.Application.DTOs.Organization.Requests;
 using KanbanLite.Organizations.Application.DTOs.Organization.Responses;
 using KanbanLite.Organizations.Application.UseCases.OrganizationUseCases;
+using KanbanLite.Organizations.Domain.Enums;
 using KanbanLite.SharedKernel.Abstractions.Security;
 using KanbanLite.SharedKernel.DTOs.API;
+using KanbanLite.SharedKernel.Exceptions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -44,7 +46,51 @@ public static class OrganizationEndpoints
                     response,
                     code: "Organizations.Organization.Created")
                 );
-        });
+        })
+        .Produces<SuccessResponse<OrganizationResponse>>(StatusCodes.Status201Created)    
+        .Produces<ErrorResponse>(StatusCodes.Status400BadRequest);
+
+        group.MapGet("/list/{owner:bool}/{status?}", async (
+            [FromServices] ListOrganizationUseCase listOrganizationUseCase,
+            CancellationToken cancellation,
+            [FromServices] ICurrentUser currentUser,
+            [FromRoute] bool owner = true,
+            [FromRoute] string? status = null
+            ) =>
+        {
+            var userId = currentUser.UserId;
+
+            if (userId is null)
+                return Results.Unauthorized();
+
+            OrganizationStatus? parsedStatus = null;
+
+            if (!string.IsNullOrWhiteSpace(status))
+            {
+                if (!Enum.TryParse<OrganizationStatus>(status, ignoreCase: true, out var enumValue) ||
+                    !Enum.IsDefined(enumValue))
+                {
+                    throw new InvalidStateException(
+                        $"Invalid organization status '{status}'.",
+                        code: "Organizations.Organization.List.InvalidStatus");
+                }
+
+                parsedStatus = enumValue;
+            }
+
+            var response = await listOrganizationUseCase.ExecuteAsync(
+                userId.Value,
+                cancellation,
+                owner,
+                parsedStatus);
+
+            return Results.Ok(SuccessResponse<List<OrganizationResponse>>.Create(
+                "List of Organizations",
+                response,
+                "Organizations.Organization.List"));
+        })
+        .Produces<SuccessResponse<List<OrganizationResponse>>>(StatusCodes.Status200OK)
+        .Produces<ErrorResponse>(StatusCodes.Status400BadRequest);
 
         return app;
     }
