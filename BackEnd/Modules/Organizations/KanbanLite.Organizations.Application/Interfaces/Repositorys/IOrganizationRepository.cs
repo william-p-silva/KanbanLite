@@ -9,12 +9,13 @@ public interface IOrganizationRepository
     Task AddAsync(Organization organization, CancellationToken cancellation = default);
 
     Task<Organization?> FindByTitle(
-        string title, 
+        string title,
         OrganizationStatus? organizationStatus = null,
         CancellationToken cancellation = default);
 
     Task<Organization?> FindById(
         Guid id,
+        bool IncludeMembers = false,
         OrganizationStatus? organizationStatus = null,
         CancellationToken cancellation = default);
 

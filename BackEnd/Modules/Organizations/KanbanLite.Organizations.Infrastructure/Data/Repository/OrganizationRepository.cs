@@ -18,7 +18,8 @@ public class OrganizationRepository(OrganizationsDbContext context) : IOrganizat
     }
 
     public Task<Organization?> FindById(
-        Guid id, 
+        Guid id,
+        bool IncludeMembers = false,
         OrganizationStatus? organizationStatus = null, 
         CancellationToken cancellation = default)
     {
@@ -26,6 +27,12 @@ public class OrganizationRepository(OrganizationsDbContext context) : IOrganizat
 
         if (organizationStatus != null)
             query = query.Where(x => x.Status == organizationStatus);
+
+        if (IncludeMembers)
+            query = query.Include(x => x.Members);
+        else if (!IncludeMembers)
+            query = query.Include(x => 
+                x.Members.FirstOrDefault(x => x.Role == OrganizationRole.Owner));
 
         return query.FirstOrDefaultAsync(x => x.Id == id, cancellation);
     }
