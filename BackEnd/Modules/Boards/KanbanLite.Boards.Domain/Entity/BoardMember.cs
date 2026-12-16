@@ -1,5 +1,6 @@
 ﻿
 
+using KanbanLite.Boards.Domain.Constants.ErrorCodes;
 using KanbanLite.Boards.Domain.Enums;
 using KanbanLite.SharedKernel.Entity;
 using KanbanLite.SharedKernel.Exceptions;
@@ -37,16 +38,18 @@ public class BoardMember : EntityBase
     {
         if (boardId == Guid.Empty)
             throw new BusinessRuleException("The board id cannot empty.", 
-                code: "Boards.BoardMember.Create.BoardId");
+                code: BoardMemberErrorCodes.Create.BoardId
+                );
 
         if (userId == Guid.Empty)
             throw new BusinessRuleException("The user id cannot empty.",
-                code: "Boards.BoardMember.Create.UserId");
+                code: BoardMemberErrorCodes.Create.UserID
+                );
 
         if (!Enum.IsDefined(role))
             throw new BusinessRuleException(
                 "The board role is invalid.",
-                code: "Boards.BoardMember.Create.Role"
+                code: BoardMemberErrorCodes.Create.Role
             );
 
         return new BoardMember(

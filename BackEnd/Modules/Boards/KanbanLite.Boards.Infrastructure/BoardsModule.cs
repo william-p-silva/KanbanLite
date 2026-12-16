@@ -1,4 +1,6 @@
-﻿using KanbanLite.Boards.Infrastructure.Data.Context;
+﻿using KanbanLite.Boards.Application.Interfaces.Repositorys;
+using KanbanLite.Boards.Infrastructure.Data.Context;
+using KanbanLite.Boards.Infrastructure.Data.Repositorys;
 using KanbanLite.SharedKernel.Exceptions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -25,6 +27,9 @@ public static class BoardsModule
                         "__EFMigrationsHistory",
                         "Boards"))
             );
+
+        //Repositorys
+        services.AddScoped<IBoardRepository, BoardRepository>();
 
         return services;
     }

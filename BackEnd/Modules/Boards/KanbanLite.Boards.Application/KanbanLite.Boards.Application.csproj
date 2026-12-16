@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\KanbanLite.Boards.Domain\KanbanLite.Boards.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

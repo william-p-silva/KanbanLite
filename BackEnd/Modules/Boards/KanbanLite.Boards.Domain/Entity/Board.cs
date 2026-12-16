@@ -1,4 +1,4 @@
-﻿
+﻿using KanbanLite.Boards.Domain.Constants.ErrorCodes;
 using KanbanLite.Boards.Domain.Enums;
 using KanbanLite.SharedKernel.Entity;
 using KanbanLite.SharedKernel.Enums;
@@ -58,33 +58,38 @@ public class Board : AggregateRoot
     {
         if (string.IsNullOrWhiteSpace(title))
             throw new InvalidStateException("Title board cannot be null or empty.", 
-                code:"Boards.Board.Create.Title");
+                code: BoardErrorCodes.Create.Title
+                );
         if (title.Count() <= 3 || title.Count() >= 151)
             throw new BusinessRuleException("Title must be beetwen 4 and 150 characters long.",
-                code: "Boards.Board.Create.Title");
+                code: BoardErrorCodes.Create.Title
+                );
 
         if (string.IsNullOrWhiteSpace(description))
             throw new InvalidStateException("Description cannot be null or empty.",
-                code: "Boards.Board.Create.Description");
+                code: BoardErrorCodes.Create.Description
+                );
         if (description.Count() <= 3 || description.Count() >= 1001)
             throw new BusinessRuleException("Description must be beetwen 4 and 1000 characters long.",
-                code: "Boards.Board.Create.Description");
+                code: BoardErrorCodes.Create.Description
+                );
 
         if (organizationId != null && organizationId == Guid.Empty)
             throw new BusinessRuleException(
                 "The organization ID cannot be empty. If it is not an organization, set it to null.",
-                code: "Boards.Board.Create.OrganizationId");
+                code: BoardErrorCodes.Create.OrganizationId
+                );
 
         if (!Enum.IsDefined(coverColor))
             throw new BusinessRuleException(
                 "The board color is invalid.",
-                code: "Boards.Board.Create.CoverColor"
+                code: BoardErrorCodes.Create.CoverColor
             );
 
         if (!Enum.IsDefined(visibility))
             throw new BusinessRuleException(
                 "The board visibility is invalid.",
-                code: "Boards.Board.Create.Visibility"
+                code: BoardErrorCodes.Create.Visibility
             );
 
         var board = new Board(
