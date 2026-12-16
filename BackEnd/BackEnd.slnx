@@ -11,6 +11,9 @@
     <Project Path="Modules/Boards/KanbanLite.Boards.Presentation/KanbanLite.Boards.Presentation.csproj" Id="41dfa3e9-d546-4e49-b162-0f9b07acc5f4" />
     <Project Path="Modules/Boards/KanbanLite.Boards.PublicApi/KanbanLite.Boards.PublicApi.csproj" Id="5d7d2d1c-d2ba-4017-a217-ac449402010d" />
   </Folder>
+  <Folder Name="/Modules/Boards/Tests/">
+    <Project Path="Modules/Boards/Tests/KanbanLite.Boards.UnitTests/KanbanLite.Boards.UnitTests.csproj" Id="39caed3a-cbee-45e5-a1b3-17a51bc8af70" />
+  </Folder>
   <Folder Name="/Modules/Cards/">
     <Project Path="Modules/Cards/KanbanLite.Cards.Application/KanbanLite.Cards.Application.csproj" Id="c809317c-3653-4335-8e11-020bc35fe5bc" />
     <Project Path="Modules/Cards/KanbanLite.Cards.Domain/KanbanLite.Cards.Domain.csproj" />

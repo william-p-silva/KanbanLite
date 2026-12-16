@@ -1,5 +1,4 @@
 ﻿
-using KanbanLite.Identity.PublicApi.Enums;
 using KanbanLite.Organizations.Application.Interfaces.Repositorys;
 using KanbanLite.Organizations.Application.Mappers.OrganizationMappers.Public;
 using KanbanLite.Organizations.Domain.Enums;
@@ -7,7 +6,6 @@ using KanbanLite.Organizations.PublicApi.DTOs.Organization.Responses;
 using KanbanLite.Organizations.PublicApi.Enums.Organization;
 using KanbanLite.Organizations.PublicApi.Interfaces;
 using KanbanLite.SharedKernel.Mappers;
-using System.Net.NetworkInformation;
 
 namespace KanbanLite.Organizations.Application.Contracts;
 

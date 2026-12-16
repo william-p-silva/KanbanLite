@@ -2,6 +2,8 @@
 using KanbanLite.Boards.Domain.Enums;
 using KanbanLite.SharedKernel.Entity;
 using KanbanLite.SharedKernel.Enums;
+using KanbanLite.SharedKernel.Exceptions;
+using System.Data;
 
 namespace KanbanLite.Boards.Domain.Entity;
 
@@ -37,11 +39,68 @@ public class Board : AggregateRoot
         BoardVisibility visibility
         ) : base(id)
     {
-        OrganizationId = organizationId ?? Guid.Empty;
+        OrganizationId = organizationId;
         Title = title;
         Description = description;
         CoverColor = coverColor;
         Visibility = visibility;
         Status = BoardStatus.Active;
+    }
+
+    public static Board Create(
+        Guid ownerId,
+        Guid? organizationId,
+        string title,
+        string description,
+        Color coverColor,
+        BoardVisibility visibility
+        )
+    {
+        if (string.IsNullOrWhiteSpace(title))
+            throw new InvalidStateException("Title board cannot be null or empty.", 
+                code:"Boards.Board.Create.Title");
+        if (title.Count() <= 3 || title.Count() >= 151)
+            throw new BusinessRuleException("Title must be beetwen 4 and 150 characters long.",
+                code: "Boards.Board.Create.Title");
+
+        if (string.IsNullOrWhiteSpace(description))
+            throw new InvalidStateException("Description cannot be null or empty.",
+                code: "Boards.Board.Create.Description");
+        if (description.Count() <= 3 || description.Count() >= 1001)
+            throw new BusinessRuleException("Description must be beetwen 4 and 1000 characters long.",
+                code: "Boards.Board.Create.Description");
+
+        if (organizationId != null && organizationId == Guid.Empty)
+            throw new BusinessRuleException(
+                "The organization ID cannot be empty. If it is not an organization, set it to null.",
+                code: "Boards.Board.Create.OrganizationId");
+
+        if (!Enum.IsDefined(coverColor))
+            throw new BusinessRuleException(
+                "The board color is invalid.",
+                code: "Boards.Board.Create.CoverColor"
+            );
+
+        if (!Enum.IsDefined(visibility))
+            throw new BusinessRuleException(
+                "The board visibility is invalid.",
+                code: "Boards.Board.Create.Visibility"
+            );
+
+        var board = new Board(
+            id: Guid.NewGuid(),
+            organizationId: organizationId,
+            title: title,
+            description: description,
+            coverColor: coverColor,
+            visibility: visibility
+            );
+
+        board._members.Add(BoardMember.Create(
+            board.Id,
+            ownerId, 
+            BoardRole.Owner));
+
+        return board;
     }
 }
