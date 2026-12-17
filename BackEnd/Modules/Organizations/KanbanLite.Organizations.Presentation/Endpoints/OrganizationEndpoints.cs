@@ -4,6 +4,7 @@ using KanbanLite.Organizations.Application.DTOs.Organization.Requests;
 using KanbanLite.Organizations.Application.DTOs.Organization.Responses;
 using KanbanLite.Organizations.Application.UseCases.OrganizationUseCases;
 using KanbanLite.Organizations.Domain.Enums;
+using KanbanLite.Organizations.Presentation.Constants.SuccessCodes.Endpoints;
 using KanbanLite.SharedKernel.Abstractions.Security;
 using KanbanLite.SharedKernel.DTOs.API;
 using KanbanLite.SharedKernel.Exceptions;
@@ -44,7 +45,8 @@ public static class OrganizationEndpoints
                 SuccessResponse<OrganizationResponse>.Create(
                     "Organization successfully created.",
                     response,
-                    code: "Organizations.Organization.Created")
+                    code: OrganizationSuccessCodes.Post.Created
+                    )
                 );
         })
         .Produces<SuccessResponse<OrganizationResponse>>(StatusCodes.Status201Created)    
@@ -87,7 +89,9 @@ public static class OrganizationEndpoints
             return Results.Ok(SuccessResponse<List<OrganizationResponse>>.Create(
                 "List of Organizations",
                 response,
-                "Organizations.Organization.List"));
+                code: OrganizationSuccessCodes.Get.List
+                )
+            );
         })
         .Produces<SuccessResponse<List<OrganizationResponse>>>(StatusCodes.Status200OK)
         .Produces<ErrorResponse>(StatusCodes.Status400BadRequest);

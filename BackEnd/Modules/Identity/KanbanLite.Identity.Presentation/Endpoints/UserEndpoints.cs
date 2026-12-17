@@ -5,6 +5,7 @@ using KanbanLite.Identity.Application.DTOs.Request;
 using KanbanLite.Identity.Application.DTOs.Response;
 using KanbanLite.Identity.Application.UseCases;
 using KanbanLite.Identity.Application.UseCases.Auth;
+using KanbanLite.Identity.Presentation.Constants.SuccessCodes.Endpoints;
 using KanbanLite.SharedKernel.DTOs.API;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -36,7 +37,7 @@ public static class UserEndpoints
                 SuccessResponse<UserResponse>.Create(
                     "User successfully registered.",
                     response,
-                    "Identity.User.Post.Register"
+                   code: UserSuccessCodes.Post.Created
                 ));
         })
         .AllowAnonymous()
@@ -67,7 +68,7 @@ public static class UserEndpoints
             return Results.Ok(SuccessResponse<UserResponse>.Create(
                 "Successfully authenticated.", 
                 response.User,
-                "Identity.User.Post.Login"
+                code: UserSuccessCodes.Post.Login
                 ));
         })
         .AllowAnonymous()
