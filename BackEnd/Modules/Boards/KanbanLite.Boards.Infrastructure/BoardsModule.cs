@@ -1,4 +1,5 @@
 ﻿using KanbanLite.Boards.Application.Interfaces.Repositorys;
+using KanbanLite.Boards.Application.UseCases.BoardUseCases;
 using KanbanLite.Boards.Infrastructure.Data.Context;
 using KanbanLite.Boards.Infrastructure.Data.Repositorys;
 using KanbanLite.SharedKernel.Exceptions;
@@ -30,6 +31,10 @@ public static class BoardsModule
 
         //Repositorys
         services.AddScoped<IBoardRepository, BoardRepository>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+        //UseCase
+        services.AddScoped<CreateBoardUseCase>();
 
         return services;
     }

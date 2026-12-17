@@ -26,9 +26,9 @@ public sealed class CreateOrganizationUseCase(
     {
         var user = await userPublicApi.FindUserById(
             userId, StatusPublic.Active, cancellation)
-                ?? throw new NotFoundException("User do not found or status not valid", 
+                ?? throw new NotFoundException("User do not found or status not valid",
                     code: CreateOrganizationErrorCodes.UserId
-                )
+                );
 
         var orgExist = await organizationRepository.FindByTitle(
             request.Title, null, cancellation);

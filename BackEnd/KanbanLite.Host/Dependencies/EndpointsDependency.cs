@@ -1,5 +1,6 @@
 ﻿
 
+using KanbanLite.Boards.Presentation.Endpoints.BoardEndpoints;
 using KanbanLite.Identity.Presentation.Endpoints;
 using KanbanLite.Organizations.Presentation.Endpoints;
 
@@ -12,6 +13,8 @@ public static class EndpointsDependency
         group.MapUserEndpoints();
 
         group.MapOrganizationEndpoints();
+
+        group.MapBoardEndpoint();
 
         return group;
     }

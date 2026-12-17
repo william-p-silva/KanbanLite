@@ -1,9 +1,8 @@
-﻿
-using KanbanLite.Boards.Domain.Entity;
+﻿using KanbanLite.Boards.Domain.Entity;
 using KanbanLite.Boards.Domain.Enums;
 using KanbanLite.SharedKernel.Exceptions;
 
-namespace KanbanLite.Boards.UnitTests.Domain.BoardTests.BoardMemberTests;
+namespace KanbanLite.Boards.UnitTests.Domain.BoardMemberTests;
 
 public class BoardMemberCreateTest
 {
