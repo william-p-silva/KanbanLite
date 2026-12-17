@@ -1,5 +1,6 @@
 ﻿
 
+using KanbanLite.Identity.Application.Constants.ErrorCodes.UseCasesErrorCodes;
 using KanbanLite.Identity.Application.DTOs;
 using KanbanLite.Identity.Application.DTOs.Response;
 using KanbanLite.Identity.Application.Interfaces.Repository;
@@ -27,7 +28,9 @@ public sealed class RegisterUseCase(
 
         if (userExist != null)
         {
-            throw new BusinessRuleException("User already registered", code: "Identity.User.Exist");
+            throw new BusinessRuleException("User already registered", 
+                code: RegisterErrorCodes.Email
+            );
             //Adicionar caso para o usuário for reativado (status == Deleted || Inactive)
         }
 

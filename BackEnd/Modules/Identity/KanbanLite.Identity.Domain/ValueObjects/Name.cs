@@ -1,4 +1,5 @@
 ﻿
+using KanbanLite.Identity.Domain.Constants.ErrorCodes;
 using KanbanLite.SharedKernel.Exceptions;
 using System.Text.RegularExpressions;
 
@@ -20,16 +21,16 @@ public sealed record Name
     {
         if (string.IsNullOrWhiteSpace(value))
             throw new BusinessRuleException("Name cannot be null or empty.", 
-                code: "Identity.Name");
+                code: NameErrorCodes.Create.Value);
 
         var name = value.Trim();
 
         if (name.Length < 3 || name.Length > 150)
             throw new BusinessRuleException("Name must be between 3 and 150 characters long.", 
-                code: "Identity.Name");
+                code: NameErrorCodes.Create.Value);
 
         if (!NomeRegex.IsMatch(name))
-            throw new BusinessRuleException("Name Invalid.", code: "Identity.Name");
+            throw new BusinessRuleException("Name Invalid.", code: NameErrorCodes.Create.Value);
 
         return new Name(name);
     }

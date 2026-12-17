@@ -1,5 +1,6 @@
 ﻿
 
+using KanbanLite.Organizations.Domain.Constants.ErrorCodes;
 using KanbanLite.Organizations.Domain.Enums;
 using KanbanLite.Organizations.Domain.Events;
 using KanbanLite.SharedKernel.Entity;
@@ -39,18 +40,26 @@ public class Organization : AggregateRoot
         Guid userId)
     {
         if(string.IsNullOrWhiteSpace(title))
-            throw new InvalidStateException("Title cannot be empty.");
+            throw new BusinessRuleException("Title cannot be empty.",
+                code: OrganizationErrorCodes.Create.Title
+                );
 
         var titleLength = title.Trim().Length;
         if (titleLength < 3 || titleLength > 150)
-            throw new InvalidStateException("Title must be between 3 and 150 characters.");
+            throw new BusinessRuleException("Title must be between 3 and 150 characters.",
+                code: OrganizationErrorCodes.Create.Title
+                );
 
         if (string.IsNullOrWhiteSpace(description))
-            throw new InvalidStateException("Description cannot be empty.");
+            throw new BusinessRuleException("Description cannot be empty.",
+                code: OrganizationErrorCodes.Create.Description
+                );
 
         var descriptionLength = description.Trim().Length;
         if (descriptionLength < 3 || descriptionLength > 1000)
-            throw new InvalidStateException("Description must be between 3 and 1000 characters.");
+            throw new BusinessRuleException("Description must be between 3 and 1000 characters.",
+                code: OrganizationErrorCodes.Create.Description
+                );
 
         var organization = new Organization(
             Guid.NewGuid(), 

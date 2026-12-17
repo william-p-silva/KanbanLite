@@ -1,10 +1,10 @@
 ﻿namespace KanbanLite.Boards.Domain.Constants.ErrorCodes;
 
-public static class BoardErrorCodes
+internal static class BoardErrorCodes
 {
     private const string Prefix = "Boards.Board";
 
-    public static class Create
+    internal static class Create
     {
         public const string Title = $"{Prefix}.Create.Title";
         public const string Description = $"{Prefix}.Create.Description";

@@ -1,5 +1,6 @@
 ﻿
 
+using KanbanLite.Organizations.Domain.Constants.ErrorCodes;
 using KanbanLite.Organizations.Domain.Enums;
 using KanbanLite.SharedKernel.Entity;
 using KanbanLite.SharedKernel.Exceptions;
@@ -34,16 +35,30 @@ public class OrganizationMember : EntityBase
     }
 
     public static OrganizationMember Create(
-    Guid organizationId,
-    Guid userId,
-    OrganizationRole role
+        Guid organizationId,
+        Guid userId,
+        OrganizationRole role
     ) 
     {
         if (organizationId == Guid.Empty)
-            throw new InvalidStateException("OrganizationId cannot be empty.");
-        if (userId == Guid.Empty)
-            throw new InvalidStateException("UserId cannot be empty.");
+            throw new BusinessRuleException("OrganizationId cannot be empty.",
+                code: OrganizationMemberErrorCodes.Create.OrganizationId
+                );
 
-        return new OrganizationMember(organizationId, userId, role);
+        if (userId == Guid.Empty)
+            throw new BusinessRuleException("UserId cannot be empty.",
+                code: OrganizationMemberErrorCodes.Create.UserId
+                );
+
+        if (!Enum.IsDefined(role))
+            throw new BusinessRuleException("The role member organization is invalid.",
+                code: OrganizationMemberErrorCodes.Create.Role
+                );
+
+        return new OrganizationMember(
+            organizationId, 
+            userId, 
+            role
+            );
     }
 }

@@ -1,5 +1,6 @@
 ﻿
 
+using KanbanLite.Organizations.Application.Constants.UseCaseErrorCodes.Organization;
 using KanbanLite.Organizations.Application.DTOs.Organization.Responses;
 using KanbanLite.Organizations.Application.Interfaces.Repositorys;
 using KanbanLite.Organizations.Application.Mappers.OrganizationMappers;
@@ -20,7 +21,17 @@ public sealed class ListOrganizationUseCase(
         )
     {
         if (userId == Guid.Empty)
-            throw new InvalidStateException("Id of user cannot be null or empty");
+            throw new BusinessRuleException("Id of user cannot be null or empty.",
+                code: ListOrganizationErrorCodes.UserId
+                );
+
+        if(status != null)
+        {
+            if (!Enum.IsDefined(status.Value))
+                throw new InvalidStateException("The status organization is invalid.",
+                    code: ListOrganizationErrorCodes.Status
+                    );
+        }
 
         var orogs = await organizationRepository.GetListByUserId(
                     userId,

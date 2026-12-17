@@ -1,11 +1,11 @@
 ﻿
 
+using KanbanLite.Identity.Domain.Constants.ErrorCodes;
 using KanbanLite.Identity.Domain.Enums;
 using KanbanLite.Identity.Domain.ValueObjects;
 using KanbanLite.SharedKernel.Entity;
 using KanbanLite.SharedKernel.Exceptions;
 using KanbanLite.SharedKernel.ValueObjects;
-using System.Data;
 
 namespace KanbanLite.Identity.Domain.Entity;
 
@@ -45,7 +45,8 @@ public sealed class User : EntityBase
         if (!IsValidBcryptHash(passwordHash))
             throw new BusinessRuleException(
                 "The password hash is not a valid BCrypt hash",
-                code: "Identity.User.Create.Password");
+                code: UserErrorCodes.Create.Password
+                );
 
         return new User(Guid.NewGuid(),name, email, role, passwordHash);
     }

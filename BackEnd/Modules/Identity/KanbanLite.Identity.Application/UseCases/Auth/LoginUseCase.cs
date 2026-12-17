@@ -1,5 +1,4 @@
-﻿
-
+﻿using KanbanLite.Identity.Application.Constants.ErrorCodes.UseCasesErrorCodes.Auth;
 using KanbanLite.Identity.Application.DTOs.Request;
 using KanbanLite.Identity.Application.DTOs.Response;
 using KanbanLite.Identity.Application.Interfaces.Repository;
@@ -21,14 +20,20 @@ public sealed class LoginUseCase(
         CancellationToken cancellation)
     {
         if (string.IsNullOrWhiteSpace(request.Email))
-            throw new InvalidStateException("Email cannot be null or empty.", code: "Identity.User.Login.Email");
+            throw new BusinessRuleException("Email cannot be null or empty.", 
+                code: LoginErrorCodes.Email
+            );
 
         var emailVO = Email.Create(request.Email);
         var user = await userRepository.FindByEmailAsync(emailVO, Domain.Enums.Status.Active)
-            ?? throw new NotFoundException("User not found.", code: "Identity.User.Login.User");
+            ?? throw new NotFoundException("User not found.", 
+                code: LoginErrorCodes.Email
+            );
 
         if (!passwordHasher.VerifyPassword(request.Password, user.PasswordHash))
-            throw new InvalidStateException("Password do not match", code: "Identity.User.Login.Password");
+            throw new InvalidStateException("Password do not match", 
+                code: LoginErrorCodes.Password
+            );
 
         var token = tokenService.GenerateToken(user);
 
