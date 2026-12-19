@@ -51,6 +51,7 @@ public sealed class CreateBoardUseCase(
                 [BoardRole.Owner],
                 includeMembers: false,
                 includeLists: false,
+                boardStatus: BoardStatus.Active,
                 cancellation: cancellation
             );
 
@@ -90,11 +91,9 @@ public sealed class CreateBoardUseCase(
                 cancellation
                 );
 
-            if (org == null)
-                throw new NotFoundException("The organization with the provided ID was not found.",
+            return org ?? throw new NotFoundException("The organization with the provided ID was not found.",
                     code: CreateBoardErrorCodes.OrganizationId
                     );
-            return org;
         }
         return null;
     }

@@ -11,6 +11,6 @@ internal static class BoardMemberErrorCodes
 
         public const string UserID = $"{CreatePrefix}.UserId";
         public const string BoardId = $"{CreatePrefix}.BoardId";
-        public const string Role = $"{CreatePrefix}.BoardId";
+        public const string Role = $"{CreatePrefix}.Role";
     }
 }

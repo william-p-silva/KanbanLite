@@ -48,7 +48,7 @@ public sealed class CreateOrganizationTest
         var act = () => Organization.Create(title!, description, userId);
 
         // Assert
-        Assert.Throws<InvalidStateException>(act);
+        Assert.Throws<BusinessRuleException>(act);
     }
 
     [Theory]
@@ -64,7 +64,7 @@ public sealed class CreateOrganizationTest
         var act = () => Organization.Create(title, description, userId);
 
         // Assert
-        Assert.Throws<InvalidStateException>(act);
+        Assert.Throws<BusinessRuleException>(act);
     }
 
     [Fact]
@@ -79,7 +79,7 @@ public sealed class CreateOrganizationTest
         var act = () => Organization.Create(title, description, userId);
 
         // Assert
-        Assert.Throws<InvalidStateException>(act);
+        Assert.Throws<BusinessRuleException>(act);
     }
 
     [Theory]
@@ -96,7 +96,7 @@ public sealed class CreateOrganizationTest
         var act = () => Organization.Create(title, description!, userId);
 
         // Assert
-        Assert.Throws<InvalidStateException>(act);
+        Assert.Throws<BusinessRuleException>(act);
     }
 
     [Theory]
@@ -112,7 +112,7 @@ public sealed class CreateOrganizationTest
         var act = () => Organization.Create(title, description, userId);
 
         // Assert
-        Assert.Throws<InvalidStateException>(act);
+        Assert.Throws<BusinessRuleException>(act);
     }
 
     [Fact]
@@ -127,6 +127,6 @@ public sealed class CreateOrganizationTest
         var act = () => Organization.Create(title, description, userId);
 
         // Assert
-        Assert.Throws<InvalidStateException>(act);
+        Assert.Throws<BusinessRuleException>(act);
     }
 }

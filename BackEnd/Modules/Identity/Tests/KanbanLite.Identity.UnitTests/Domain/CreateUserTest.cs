@@ -61,7 +61,7 @@ public sealed class CreateUserTest
         var exception = Assert.Throws<BusinessRuleException>(() =>
             User.Create(name, email, role, passwordHash));
 
-        Assert.Equal("Shared.Email", exception.Code);
+        Assert.Equal("Shared.Email.Create.Value", exception.Code);
     }
 
     [Theory]
@@ -79,6 +79,6 @@ public sealed class CreateUserTest
         var exception = Assert.Throws<BusinessRuleException>(() =>
             User.Create(name, email, role, passwordHash));
 
-        Assert.Equal("Identity.Name", exception.Code);
+        Assert.Equal("Identity.Name.Create.Value", exception.Code);
     }
 }
