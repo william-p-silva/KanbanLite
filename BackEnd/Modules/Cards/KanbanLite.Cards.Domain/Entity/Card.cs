@@ -37,7 +37,8 @@ public class Card : AggregateRoot
         string description,
         decimal position,
         Color color,
-        DateTime? dueDate) : base(id)
+        DateTime? dueDate
+        ) : base(id)
     {
         BoardListId = boardListId;
         Title = title;
@@ -45,5 +46,10 @@ public class Card : AggregateRoot
         Position = position;
         Color = color;
         DueDate = dueDate;
+        IsCompleted = false;
+        ArchivedAt = null;
+        CompletedAt = null;
+        UpdatedAt = null;
+        DeletedAt = null;
     }
 }
