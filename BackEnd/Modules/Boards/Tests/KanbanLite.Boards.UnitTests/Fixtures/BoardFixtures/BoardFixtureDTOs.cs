@@ -8,7 +8,6 @@ using KanbanLite.Organizations.PublicApi.DTOs.OrganizationMember;
 using KanbanLite.Organizations.PublicApi.Enums.Organization;
 using KanbanLite.Organizations.PublicApi.Enums.OrganizationMember;
 using KanbanLite.SharedKernel.Enums;
-using System.Data;
 
 namespace KanbanLite.Boards.UnitTests.Fixtures.BoardFixtures;
 
@@ -32,7 +31,6 @@ internal static class BoardFixtureDTOs
                 Visibility = visibility
 
             };
-
     }
 
     internal static class Responses

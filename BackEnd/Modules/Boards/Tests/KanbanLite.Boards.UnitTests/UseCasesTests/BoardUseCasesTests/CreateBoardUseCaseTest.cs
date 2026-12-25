@@ -7,7 +7,6 @@ using KanbanLite.Boards.Domain.Enums;
 using KanbanLite.Boards.UnitTests.Fixtures.BoardFixtures;
 using KanbanLite.Identity.PublicApi.Contracts;
 using KanbanLite.Identity.PublicApi.Enums;
-using KanbanLite.Organizations.PublicApi.DTOs.OrganizationMember;
 using KanbanLite.Organizations.PublicApi.Enums.Organization;
 using KanbanLite.Organizations.PublicApi.Enums.OrganizationMember;
 using KanbanLite.Organizations.PublicApi.Interfaces;
@@ -157,11 +156,8 @@ public class CreateBoardUseCaseTest
             Times.Once);
 
         organizationContract.VerifyNoOtherCalls();
-
         unitOfWork.VerifyNoOtherCalls();
-
         userPublicApi.VerifyNoOtherCalls();
-
         boardRepository.VerifyNoOtherCalls();
     }
 
