@@ -51,7 +51,7 @@ public class BoardList : EntityBase
                 "The board id is invalid.",
                 code: BoardListErrorCodes.Create.BoardId);
 
-        var normalizedTitle = title.Trim();
+        var normalizedTitle = title?.Trim() ?? string.Empty;
         if (string.IsNullOrEmpty(normalizedTitle))
             throw new BusinessRuleException("The title cannot be null or empty.", code: BoardListErrorCodes.Create.Title);
 
