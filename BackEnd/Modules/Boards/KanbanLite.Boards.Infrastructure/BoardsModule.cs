@@ -31,6 +31,7 @@ public static class BoardsModule
 
         //Repositorys
         services.AddScoped<IBoardRepository, BoardRepository>();
+        services.AddScoped<IBoardListRepository, BoardListRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         //UseCase

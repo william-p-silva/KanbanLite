@@ -29,17 +29,12 @@ public class BoardRepository(
         CancellationToken cancellation = default
         )
     {
-        var query = context.Boards.AsQueryable();
-
-        if (includeLists)        
-            query = query.Include(x => x.BoardLists);
-        
-        if(includeMembers)        
-            query = query.Include(x => x.Members );
-
-        if (boardStatus.HasValue)
-            query = query.Where(x => x.Status == boardStatus.Value);
-
+        var query = BuildQuery(
+                includeLists,
+                includeMembers,
+                boardStatus,
+                false
+            );
 
         return await query.FirstOrDefaultAsync(
             x => x.Id == id, 
@@ -58,29 +53,20 @@ public class BoardRepository(
         CancellationToken cancellation = default
     )
     {
-        var allowRoles = roles ?? [BoardRole.Owner, BoardRole.Admin];
+        var allowedRoles = (roles ?? [BoardRole.Owner, BoardRole.Admin]).ToArray();
 
-        var query = context.Boards
+        var query = BuildQuery(
+                includeLists,
+                includeMembers,
+                boardStatus,
+                false
+            );
+
+        query = query
             .Where(x => x.OrganizationId == organizationId);
 
-        if (roles != null)
-        {
-            query = query.Where(x =>
-                x.Members.Any(m =>
-                    m.UserId == userId &&
-                    roles.Contains(m.Role)
-                )
-            );
-        }
-
-        if (includeLists)
-            query = query.Include(x => x.BoardLists);
-
-        if (includeMembers)
-            query = query.Include(x => x.Members);
-
-        if (boardStatus.HasValue)
-            query = query.Where(x => x.Status == boardStatus.Value);
+        query = query.Where(x =>
+            x.Members.Any(m => m.UserId == userId && allowedRoles.Contains(m.Role)));
 
         return await query.FirstOrDefaultAsync(
             x => x.Title.ToLower() == title.ToLower(),
@@ -95,7 +81,26 @@ public class BoardRepository(
         CancellationToken cancellation = default
         )
     {
-        var query = context.Boards.AsQueryable();
+        var query = BuildQuery(
+                includeLists,
+                includeMembers,
+                boardStatus,
+                true
+            );
+
+        return query.ToListAsync(cancellation);
+    }
+
+    private IQueryable<Board> BuildQuery(
+        bool includeLists = false,
+        bool includeMembers = false,
+        BoardStatus? boardStatus = null,
+        bool asNoTracking = true)
+    {
+        IQueryable<Board> query = context.Boards;
+
+        if (asNoTracking)
+            query = query.AsNoTracking();
 
         if (includeLists)
             query = query.Include(x => x.BoardLists);
@@ -103,10 +108,13 @@ public class BoardRepository(
         if (includeMembers)
             query = query.Include(x => x.Members);
 
+        if (includeLists && includeMembers)
+            query = query.AsSplitQuery();
+
         if (boardStatus.HasValue)
             query = query.Where(x => x.Status == boardStatus.Value);
 
-        return query.ToListAsync();
+        return query;
     }
 
 }
