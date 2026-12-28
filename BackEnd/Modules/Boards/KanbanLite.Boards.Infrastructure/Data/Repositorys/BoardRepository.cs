@@ -70,7 +70,7 @@ public class BoardRepository(
 
         return await query.FirstOrDefaultAsync(
             x => x.Title.ToLower() == title.ToLower(),
-            cancellation
+                cancellation
         );
     }
 

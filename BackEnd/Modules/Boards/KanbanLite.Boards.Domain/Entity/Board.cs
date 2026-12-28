@@ -108,4 +108,18 @@ public class Board : AggregateRoot
 
         return board;
     }
+
+    public void EnsureCanCreateList(Guid userId)
+    {
+        var member = Members.FirstOrDefault(
+            x => x.UserId == userId
+        ) ?? throw new BusinessRuleException(
+            "User is not a member of this board."
+        );
+
+        if (member.Role == BoardRole.Viewer)
+            throw new BusinessRuleException(
+                "User cannot create lists."
+            );
+    }
 }
