@@ -2,7 +2,9 @@
 
 using KanbanLite.Boards.Application.Constants.UseCasesErrorCodes.BoardListError;
 using KanbanLite.Boards.Application.DTOs.BoardList.Requests;
+using KanbanLite.Boards.Application.DTOs.BoardList.Responses;
 using KanbanLite.Boards.Application.Interfaces.Repositorys;
+using KanbanLite.Boards.Application.Mappers.BoardListMappers;
 using KanbanLite.Boards.Domain.Entity;
 using KanbanLite.Boards.Domain.Enums;
 using KanbanLite.Identity.PublicApi.Contracts;
@@ -18,7 +20,7 @@ public class CreateBoardListUseCase(
     IUnitOfWork unitOfWork
     )
 {
-    public async Task ExecuteAsync(
+    public async Task<BoardListResponse> ExecuteAsync(
         Guid userId,
         CreateBoardListRequest request,
 
@@ -72,6 +74,8 @@ public class CreateBoardListUseCase(
         await boardListRepository.AddAsync(newList, cancellation);
 
         await unitOfWork.CommitAsync(cancellation);
+
+        return newList.ToResponse();
     }
 
 }
