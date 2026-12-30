@@ -31,6 +31,7 @@ public interface IBoardRepository
     );
 
     Task<List<Board>> GetList(
+        Guid userId,
         bool includeLists = false,
         bool includeMembers = false,
         BoardStatus? boardStatus = null,

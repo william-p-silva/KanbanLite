@@ -43,7 +43,7 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-var api = app.MapGroup("kanbanlite");
+var api = app.MapGroup("kanban-lite");
 
 api.AddEndpoints();
 

@@ -2,6 +2,8 @@
 using KanbanLite.Boards.Application.DTOs.Board.Requests;
 using KanbanLite.Boards.Application.DTOs.Board.Responses;
 using KanbanLite.Boards.Application.UseCases.BoardUseCases;
+using KanbanLite.Boards.Application.UseCases.BoardUseCases.Gets;
+using KanbanLite.Boards.Domain.Enums;
 using KanbanLite.Boards.Presentation.SuccessCodes.BoardEndpoints;
 using KanbanLite.SharedKernel.Abstractions.Security;
 using KanbanLite.SharedKernel.DTOs.API;
@@ -41,7 +43,7 @@ public static class BoardEndpoints
                     );
 
                 return Results.Created(
-                    "/board/create",
+                    "kanban-lite/board/create",
                     SuccessResponse<BoardResponse>.Create(
                         "Board successfully create",
                         response,
@@ -51,7 +53,41 @@ public static class BoardEndpoints
             })
             .Produces<SuccessResponse<BoardResponse>>(StatusCodes.Status201Created)
             .Produces<ErrorResponse>(StatusCodes.Status400BadRequest);
-            
+
+        g.MapGet(
+            "/list",
+            async (
+                [FromServices] ListBoardsUseCase listBoardsUseCase,
+                [FromServices] ICurrentUser currentUser,
+                CancellationToken cancellation,
+                [FromQuery] bool includeLists = false,
+                [FromQuery] bool includeMembers = false,
+                [FromQuery] BoardStatus? boardStatus = null
+               ) =>
+            {
+                    var userId = currentUser.UserId;
+
+                    if (userId is null)
+                        return Results.Unauthorized();
+
+                    var response = await listBoardsUseCase.ExecuteAsync(
+                            userId.Value,
+                            includeLists,
+                            includeMembers,
+                            boardStatus,
+                            cancellation
+                        );
+
+                    return Results.Ok(
+                        SuccessResponse<IReadOnlyList<BoardResponse>>.Create(
+                            "List of boards containing the logged-in user's ID.",
+                            response
+                            )
+                        );
+                }
+            )
+            .Produces<SuccessResponse<IReadOnlyList<BoardResponse>>>(StatusCodes.Status200OK)
+            .Produces<ErrorResponse>(StatusCodes.Status400BadRequest);
 
 
         return app;

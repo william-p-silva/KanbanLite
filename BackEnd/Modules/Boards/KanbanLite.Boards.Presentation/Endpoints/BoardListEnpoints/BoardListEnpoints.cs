@@ -15,7 +15,7 @@ namespace KanbanLite.Boards.Presentation.Endpoints.BoardListEnpoints;
 
 public static class BoardListEnpoints
 {
-    public static IEndpointRouteBuilder MapBoardListEnpoints(IEndpointRouteBuilder app)
+    public static IEndpointRouteBuilder MapBoardListEnpoints(this IEndpointRouteBuilder app)
     {
         var g = app.MapGroup("/board-list")
             .RequireAuthorization()

@@ -75,6 +75,7 @@ public class BoardRepository(
     }
 
     public Task<List<Board>> GetList(
+        Guid userId,
         bool includeLists = false,
         bool includeMembers = false,
         BoardStatus? boardStatus = null,
@@ -87,6 +88,8 @@ public class BoardRepository(
                 boardStatus,
                 true
             );
+
+        query = query.Where(x => x.Members.Any(x => x.UserId == userId));
 
         return query.ToListAsync(cancellation);
     }
