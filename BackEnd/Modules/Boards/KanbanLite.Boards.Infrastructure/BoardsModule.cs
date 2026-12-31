@@ -1,5 +1,6 @@
 ﻿using KanbanLite.Boards.Application.Interfaces.Repositorys;
 using KanbanLite.Boards.Application.UseCases.BoardListUseCases;
+using KanbanLite.Boards.Application.UseCases.BoardListUseCases.Gets;
 using KanbanLite.Boards.Application.UseCases.BoardUseCases;
 using KanbanLite.Boards.Application.UseCases.BoardUseCases.Gets;
 using KanbanLite.Boards.Infrastructure.Data.Context;
@@ -40,6 +41,7 @@ public static class BoardsModule
         services.AddScoped<CreateBoardUseCase>();
         services.AddScoped<CreateBoardListUseCase>();
         services.AddScoped<ListBoardsUseCase>();
+        services.AddScoped<ListBoardListsUseCase>();
 
         return services;
     }

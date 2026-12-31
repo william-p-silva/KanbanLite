@@ -42,6 +42,38 @@ public class BoardRepository(
             );
     }
 
+    public async Task<Board?> FindByIdWithUserId(
+        Guid boardId, 
+        Guid userId,
+        bool isTracking,
+        IEnumerable<BoardRole>? roles = null, 
+        bool includeLists = false, 
+        bool includeMembers = false, 
+        BoardStatus? boardStatus = null, 
+        CancellationToken cancellation = default
+        )
+    {
+        var allowedRoles = (roles ?? [
+            BoardRole.Owner, BoardRole.Admin,
+            BoardRole.Viewer, BoardRole.Editor
+            ]).ToArray();
+
+        var query = BuildQuery(
+                includeLists,
+                includeMembers,
+                boardStatus,
+                isTracking
+            );
+
+        query = query.Where(x =>
+            x.Members.Any(m => m.UserId == userId && allowedRoles.Contains(m.Role)));
+
+        return await query.FirstOrDefaultAsync(
+            x => x.Id == boardId,
+                cancellation
+        );
+    }
+
     public async Task<Board?> FindByTitle(
         Guid userId,
         string title,

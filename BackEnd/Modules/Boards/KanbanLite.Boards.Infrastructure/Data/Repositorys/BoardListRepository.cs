@@ -35,13 +35,13 @@ public class BoardListRepository(BoardsDbContext context) : IBoardListRepository
             .FirstOrDefaultAsync(x => x.Title == title, cancellation);
     }
 
-    public Task<List<BoardList>> GetList(
+    public async Task<List<BoardList>> GetList(
         Guid boardId,
         bool includeArchived = false,
         bool includeDeleted = false,
         CancellationToken cancellation = default)
     {
-        return BuildQuery(boardId, includeArchived, includeDeleted)
+        return await BuildQuery(boardId, includeArchived, includeDeleted)
             .OrderBy(x => x.Position)
             .ToListAsync(cancellation);
     }

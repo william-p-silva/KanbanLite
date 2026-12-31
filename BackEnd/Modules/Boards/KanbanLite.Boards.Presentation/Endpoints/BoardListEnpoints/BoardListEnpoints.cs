@@ -46,6 +46,7 @@ public static class BoardListEnpoints
                 );
         })
         .Produces<SuccessResponse<BoardListResponse>>(StatusCodes.Status201Created)
+        .Produces(StatusCodes.Status401Unauthorized)
         .Produces<ErrorResponse>(StatusCodes.Status400BadRequest);
 
         g.MapGet(
@@ -66,6 +67,7 @@ public static class BoardListEnpoints
 
                 var response = await listBoardListsUseCase.ExecuteAsync(
                     boardId,
+                    userId.Value,
                     cancellation,
                     includeArchived,
                     includeDeleted
@@ -79,7 +81,11 @@ public static class BoardListEnpoints
                         )
                     );
             }
-            );
+            )
+            .Produces<SuccessResponse<IReadOnlyList<BoardListResponse>>>(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status401Unauthorized)
+            .Produces<ErrorResponse>(StatusCodes.Status400BadRequest);
+        
 
         return app;
     }

@@ -30,6 +30,17 @@ public interface IBoardRepository
         CancellationToken cancellation = default
     );
 
+    Task<Board?> FindByIdWithUserId(
+        Guid boardId,
+        Guid userId,
+        bool isTracking,
+        IEnumerable<BoardRole>? roles = null,
+        bool includeLists = false,
+        bool includeMembers = false,
+        BoardStatus? boardStatus = null,
+        CancellationToken cancellation = default
+    );
+
     Task<List<Board>> GetList(
         Guid userId,
         bool includeLists = false,
