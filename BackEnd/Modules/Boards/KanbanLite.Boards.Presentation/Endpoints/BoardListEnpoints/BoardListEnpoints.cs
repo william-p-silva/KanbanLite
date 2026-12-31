@@ -3,6 +3,7 @@
 using KanbanLite.Boards.Application.DTOs.BoardList.Requests;
 using KanbanLite.Boards.Application.DTOs.BoardList.Responses;
 using KanbanLite.Boards.Application.UseCases.BoardListUseCases;
+using KanbanLite.Boards.Application.UseCases.BoardListUseCases.Gets;
 using KanbanLite.Boards.Presentation.SuccessCodes.BoardListEnpoints;
 using KanbanLite.SharedKernel.Abstractions.Security;
 using KanbanLite.SharedKernel.DTOs.API;
@@ -40,12 +41,45 @@ public static class BoardListEnpoints
                 SuccessResponse<BoardListResponse>.Create(
                     "The list created in board",
                     response,
-                    code: BoardListSuccessCodes.Post.List
+                    code: BoardListEndpointsSuccessCodes.Post.List
                     )
                 );
         })
         .Produces<SuccessResponse<BoardListResponse>>(StatusCodes.Status201Created)
         .Produces<ErrorResponse>(StatusCodes.Status400BadRequest);
+
+        g.MapGet(
+            "/list",
+            async (
+                [FromServices] ListBoardListsUseCase listBoardListsUseCase,
+                [FromQuery] Guid boardId,
+                [FromServices] ICurrentUser currentUser,
+                CancellationToken cancellation,
+                [FromQuery] bool includeArchived = false,
+                [FromQuery] bool includeDeleted = false
+                ) =>
+            {
+                var userId = currentUser.UserId;
+
+                if (userId is null)
+                    return Results.Unauthorized();
+
+                var response = await listBoardListsUseCase.ExecuteAsync(
+                    boardId,
+                    cancellation,
+                    includeArchived,
+                    includeDeleted
+                    );
+
+                return Results.Ok(
+                    SuccessResponse<IReadOnlyList<BoardListResponse>>.Create(
+                        "List of lists with board.",
+                        response,
+                        code: BoardListEndpointsSuccessCodes.Get.List
+                        )
+                    );
+            }
+            );
 
         return app;
     }

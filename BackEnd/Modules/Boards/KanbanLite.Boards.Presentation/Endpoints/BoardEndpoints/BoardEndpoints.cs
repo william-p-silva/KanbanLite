@@ -81,7 +81,8 @@ public static class BoardEndpoints
                     return Results.Ok(
                         SuccessResponse<IReadOnlyList<BoardResponse>>.Create(
                             "List of boards containing the logged-in user's ID.",
-                            response
+                            response,
+                            code: BoardEndpointsSuccessCodes.Get.List
                             )
                         );
                 }

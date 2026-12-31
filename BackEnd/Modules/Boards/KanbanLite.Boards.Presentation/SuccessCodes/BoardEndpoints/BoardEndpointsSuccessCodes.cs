@@ -12,4 +12,11 @@ internal static class BoardEndpointsSuccessCodes
 
         public const string Board = $"{PostPrefix}.Board";
     }
+
+    internal static class Get
+    {
+        private const string PostPrefix = $"{Prefix}.Get";
+
+        public const string List = $"{PostPrefix}.List";
+    }
 }
